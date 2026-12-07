@@ -1,0 +1,13 @@
+test_basic (tests.test_C1_tasks.C1.test_basic) ... ok
+test_determinism (tests.test_C1_tasks.C1.test_determinism) ... ok
+test_generate_taskset_1000 (tests.test_C1_tasks.C1.test_generate_taskset_1000) ... 
+[C1] mean actual U for target 0.7 over 1000 sets: 0.717
+[C1] target 0.9: mean actual U 0.902
+[C1] target 0.5, n=4 (floored by C>=1): mean actual U 0.565
+ok
+test_person1_style (tests.test_C1_tasks.C1.test_person1_style) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.541s
+
+OK

@@ -38,3 +38,10 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - Result: bitmask/ring buffer decide both rules (47,616 cases, 0 mismatches); jobs-since-last-miss decides the robust rule for every a' (23,808 cases, 0 mismatches) but not the optimistic rule; job-class index same, capped; DBP distance of one contract does not carry over (28 pairs found).
 - Correction to Guide 2 stated in the doc (robust works for all a', not only a'=1). Tell Yumna (decision D5).
 - My first DBP test used (2,4)->(1,4) and found no counterexample: the distance happens to be enough there. I changed the example to (1,6).
+
+## C1 -- Task model and generators  (DONE)
+- Built: `a20/tasks.py` (`Task`, `utilisation`, `hyperperiod`, `generate_taskset` with UUniFast + nudging of C, `generate_person1_style` = her distribution), `tests/test_C1_tasks.py`. Re-run: `python3 -m unittest tests.test_C1_tasks -v`.
+- Result: same seed gives identical sets; 1,000 sets satisfy D<=T, C>=1, 0<=offset<T, U<=1, priority = index and periods sorted; person1-style sets satisfy C<=D<=T, U<=1, 2-4 tasks, her period list.
+- Issue found: plain `round(u*T)` with C>=1 biased mean U upward (n=4, target 0.7 gave 0.79, more than the 0.05 allowed). Fix: after rounding, nudge C by +-1 toward the target. Now n=4: target 0.7 -> 0.717, 0.9 -> 0.902.
+- Known limit: for low targets with many short-period tasks (n=4, target 0.5 gives about 0.565) U cannot go below sum(1/T). Acceptance (within 0.05) holds for targets 0.7 and 0.9; use targets >= 0.7 or fewer tasks in experiments, or widen the period range.
+- Her generator note: my `generate_person1_style` redraws periods when U>1 exactly as in her script, but draws Cs and Ds in a different order, so it matches her distribution, not her exact sets for a given seed.
