@@ -134,7 +134,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | D2 | Does the simulator enforce A5 (commit only at an idle instant, `s` = next release of the task)? How is the wait for an idle instant reported? | Fakhiha | Yes, enforce; report `wait_for_idle` separately from `d` | |
 | D3 | Execution-time model | Fakhiha | — | **DECIDED 2026-12-07 (Fakhiha's position, relayed by Umar):** treat every job as using exactly its WCET in the main results, and run a separate experiment with execution times below WCET (E4a). She expects this adds no misses. Her written documents still list it as *not proven*, so E4a is the evidence and the paper wording follows the rule in E4. Overruns above WCET are a separate optional stress test (E4b) |
 | D4 | Contract pairs: only strictly tighter requests. What to do with looser or incomparable ones? | Fakhiha, Yumna | Skip them and count how many were skipped (Fakhiha's sheet: "out of scope for now") | |
-| D5 | Mechanism: how is a task's *urgency* under the new contract defined? | Fakhiha (must agree with her lemma), Yumna | `urgency = a′ − m_{k′−1}(h)`; smaller = more urgent; `≤ 0` means the switch is blocked even if every new job meets | |
+| D5 | Mechanism: how is a task's *urgency* under the new contract defined? | Fakhiha (must agree with her lemma), Yumna | `urgency = a′ − m_{k′−1}(h)`; smaller = more urgent; `< 0` means the switch is blocked even if every new job meets (corrected from `≤ 0`: urgency 0 is safe with no room left) | |
 | D6 | Admission test for boosting a task: exact-WCET look-ahead over a horizon, or a sufficient response-time test? | Fakhiha | Exact-WCET look-ahead over two hyperperiods; record its cost | |
 | D7 | Single core only (matches A1)? | Yumna | Yes. Multi-core is out of scope | |
 | D8 | Is `matplotlib` allowed for plots, or must results be tables only? | Group | Allowed for E5 only; core stays stdlib | |
@@ -436,4 +436,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | C4 | Done. Yield low for highest-priority targets; E1 must state target index and kept count |
 | 2026-12-07 | C5 | Done. Policies online; only 65 of 184 random scenarios admit any safe commit (steady state violates new contract in 70). Filter in E1 |
 | 2026-12-07 | C6 | M1 done: umar_tasks/results/m1_running_example.txt, exact numbers match. To send to Yumna and Fakhiha |
+| 2026-12-07 | PM1 | Drafted with defaults D5, D6; awaiting Fakhiha/Yumna confirmation. Corrected D5: blocked is urgency < 0 |
 | | | |

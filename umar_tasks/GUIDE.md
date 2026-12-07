@@ -79,3 +79,7 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - Exact numbers reproduced. d = 0: misses already in old part 2, 2, 1 against limit 1, room -1, -1, 0. d = 2 (history MXXMM): 1, 0, 0, room 0, +1, +1. Delays: d_opt = 2, d_rob = 3, wait_k = 4, reset = 0 with 2 hidden violating windows, oracle 2 on the all-met future.
 - Full test suite (`python3 -m unittest discover -s tests`) passes.
 - To do: send `results/m1_running_example.txt` to Yumna and Fakhiha (this is the Dec 9 deliverable and the input to F1).
+
+## PM1 -- Preparation-mechanism design note  (DRAFT, awaiting confirmation)
+- Written with the plan defaults D5 and D6: `docs/mechanism.md` (pseudocode for steps 1-5, worked run on MXX, guarantee per mode, limits). Fakhiha and Yumna have NOT confirmed yet; the confirmation block at the bottom is empty.
+- Found while writing: the plan's D5 text says "urgency <= 0 means blocked", but the optimistic condition m_{k'-1}(h) <= a' means urgency = a' - m >= 0 is safe. Blocked is urgency < 0. Plan text corrected; tell Fakhiha.
