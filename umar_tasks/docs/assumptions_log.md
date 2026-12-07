@@ -12,4 +12,5 @@ Instruction from Umar: do not wait for Person 1 / Person 3; assume the best answ
 | Implement Theorem 5 | done (a20/forever.py) | Person 1 reply (Q5) |
 | Review of the A4 sustainability proof | assumed acceptable for plain fixed priority; mechanism not covered; stated as "author's own, not independently reviewed" | no reply yet |
 | Person 3 confirmation of mechanism wording (F2 files) | assumed fine | no reply yet |
+| Lemmas 2-4, anomalous-job breakdown, no-commit split | done (F4, F5) | requested by user |
 | AI-assistance paragraph | NOT added to the research document (user instruction); the guidelines require one | user instruction |
