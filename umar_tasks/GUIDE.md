@@ -73,3 +73,9 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - 200 random scenarios (six contract pairs, Fakhiha-style sets, target task 1): 184 tightening requests + 16 skipped (not tightening, D4). Oracle never earlier than d_opt (0 cases). Of the 184, the oracle found a safe commit in only 65; 70 had no safe point because the plain-FP future itself violates the new contract (the task set cannot sustain it even without the transient), and 49 had too short a future. Among the 65: `formula_opt` assumption failed in the cases counted in the output (see `results/C5_test_output.txt`), 0 robust crossing violations unexplained by the new jobs' own window.
 - **Warning for E1/E3:** about 65% of random scenarios have no safe commit at all. Experiments must filter (or report separately) scenarios where the steady-state future satisfies the new contract, otherwise every policy looks "unsafe" for reasons unrelated to the transition. Oracle reports `future_violates_new` / `future_too_short` for those.
 - Job-index oracle only: idle-instant wait is reported per policy as `wait_for_idle` (ticks from the commit job's release to the next theory idle instant), not used to restrict the oracle (decision D2 default).
+
+## C6 -- Milestone M1: running example  (DONE)
+- Built: `a20/m1.py` (run `python3 -m a20.m1` from `umar_tasks/`), `tests/test_C6_m1.py`, output `results/m1_running_example.txt`.
+- Exact numbers reproduced. d = 0: misses already in old part 2, 2, 1 against limit 1, room -1, -1, 0. d = 2 (history MXXMM): 1, 0, 0, room 0, +1, +1. Delays: d_opt = 2, d_rob = 3, wait_k = 4, reset = 0 with 2 hidden violating windows, oracle 2 on the all-met future.
+- Full test suite (`python3 -m unittest discover -s tests`) passes.
+- To do: send `results/m1_running_example.txt` to Yumna and Fakhiha (this is the Dec 9 deliverable and the input to F1).

@@ -57,7 +57,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | C3 | Execution-time models + transient-overload injector | C2 | 2 h | [x] done 2026-12-07 |
 | C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [x] done 2026-12-07 |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [x] done 2026-12-07 |
-| C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [ ] |
+| C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [x] done 2026-12-07 |
 | PM1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
 | PM2 | Implement the preparation mechanism | PM1, C2 | 5 h | [ ] |
 | PM3 | Admission-guard test | PM2 | 2 h | [ ] |
@@ -435,4 +435,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | C3 | Done. Overload example drains 18 ticks after window end |
 | 2026-12-07 | C4 | Done. Yield low for highest-priority targets; E1 must state target index and kept count |
 | 2026-12-07 | C5 | Done. Policies online; only 65 of 184 random scenarios admit any safe commit (steady state violates new contract in 70). Filter in E1 |
+| 2026-12-07 | C6 | M1 done: umar_tasks/results/m1_running_example.txt, exact numbers match. To send to Yumna and Fakhiha |
 | | | |

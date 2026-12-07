@@ -1,0 +1,32 @@
+M1: running example (A20, Umar Farooq / Person 2)
+
+old contract (2,4), new contract (1,4), history MXX (oldest first), stricter_than(new, old) = True
+
+Table for d = 0 (switch now):
+history h = MXX   new contract (1,4)   limit a' = 1
+  t | crossing window ends at | misses already in old part m_{k'-1-t}(h) | limit | room left
+  0 | s+0                      | 2                                          | 1     | -1
+  1 | s+1                      | 2                                          | 1     | -1
+  2 | s+2                      | 1                                          | 1     | +0
+  -> optimistic condition (first k'-1 new jobs meet): NOT safe (some room < 0)
+
+Table for d = 2 (two extra met jobs first, history becomes MXXMM):
+history h = MXXMM   new contract (1,4)   limit a' = 1
+  t | crossing window ends at | misses already in old part m_{k'-1-t}(h) | limit | room left
+  0 | s+0                      | 1                                          | 1     | +0
+  1 | s+1                      | 0                                          | 1     | +1
+  2 | s+2                      | 0                                          | 1     | +1
+  -> optimistic condition (first k'-1 new jobs meet): SAFE
+
+Closed forms: d_opt = 2, d_rob = 3
+
+Policies (future forced to all met jobs):
+  policy         delay d  violations   note
+  reset_history        0           2   unsafe baseline: hidden violations
+  wait_k               4           0   naive: k' more jobs
+  formula_opt          2           0   necessary lower bound (needs the first k'-1 new jobs to meet)
+  formula_rob          3           0   guaranteed if new jobs obey (a',k') among themselves
+  oracle               2           0   exact earliest safe commit on this future
+
+Reading: the optimistic delay (2) is a lower bound, the robust delay (3) is the guaranteed one,
+waiting k'=4 jobs is too long, and switching at once (reset) hides 2 violating windows.
