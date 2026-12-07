@@ -32,3 +32,9 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - Re-run: `python3 -m unittest tests.test_B2_history -v` (output in `results/B2_test_output.txt`).
 - Results: running example MXX, (2,4)->(1,4): d_opt=2, d_rob=3, closed forms equal brute force. Exhaustive check (k'=2..6, every a', history lengths k'-1..k'+2): **4,800 cases, 0 mismatches** (safety, d_opt, d_rob, d_opt<=d_rob, robust => optimistic, safe iff delay 0). Theorem 1 vs brute force over 3,000 random future sets: 0 mismatches. Old-contract-filtered run (histories that satisfy some old (a,k), k=2..6): 32,558 triples, 0 mismatches.
 - Open point: the plan expected 18,836 for the filtered run (from Fakhiha's ranges). My count is 32,558 because I enumerate every old contract (k=2..6) a history satisfies, not her exact ranges, so the numbers are not comparable. Both show 0 mismatches. I did not try to reproduce her exact count.
+
+## B3 -- History representations  (DONE)
+- Built: `a20/representations.py`, `tests/test_B3_representations.py`, `docs/history_representations.md`. Re-run: `python3 -m unittest tests.test_B3_representations -v` (output `results/B3_test_output.txt`).
+- Result: bitmask/ring buffer decide both rules (47,616 cases, 0 mismatches); jobs-since-last-miss decides the robust rule for every a' (23,808 cases, 0 mismatches) but not the optimistic rule; job-class index same, capped; DBP distance of one contract does not carry over (28 pairs found).
+- Correction to Guide 2 stated in the doc (robust works for all a', not only a'=1). Tell Yumna (decision D5).
+- My first DBP test used (2,4)->(1,4) and found no counterexample: the distance happens to be enough there. I changed the example to (1,6).

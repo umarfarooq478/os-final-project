@@ -1,0 +1,16 @@
+test_bitmask_yes (tests.test_B3_representations.Reps.test_bitmask_yes) ... 
+[B3 bitmask] cases=47616 mismatches=0
+ok
+test_counter_optimistic_no (tests.test_B3_representations.Reps.test_counter_optimistic_no) ... ok
+test_counter_robust_yes_all_a (tests.test_B3_representations.Reps.test_counter_robust_yes_all_a) ... [B3 jobs-since-last-miss, robust, every a'] cases=23808 mismatches=0
+ok
+test_dbp_no (tests.test_B3_representations.Reps.test_dbp_no) ... [B3 DBP (2,4) -> (1,6)] indistinguishable-but-different pairs among length-5 histories: 28; e.g. ('MMMMM', 'MXXMM')
+ok
+test_dbp_same_contract_is_fine (tests.test_B3_representations.Reps.test_dbp_same_contract_is_fine) ... ok
+test_optimistic_no_counterexample_exists_for_every_counter_value (tests.test_B3_representations.Reps.test_optimistic_no_counterexample_exists_for_every_counter_value) ... ok
+test_ring_equals_bitmask (tests.test_B3_representations.Reps.test_ring_equals_bitmask) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.151s
+
+OK
