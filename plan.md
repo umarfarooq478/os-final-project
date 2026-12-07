@@ -55,7 +55,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | C1 | Task model + random task-set generator | A2 | 2 h | [x] done 2026-12-07 |
 | C2 | Fixed-priority preemptive engine (job-continue) | C1, A3 | 4 h | [x] done 2026-12-07 |
 | C3 | Execution-time models + transient-overload injector | C2 | 2 h | [x] done 2026-12-07 |
-| C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [ ] |
+| C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [x] done 2026-12-07 |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [ ] |
 | C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [ ] |
 | PM1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
@@ -433,4 +433,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | C1 | Done. Low U targets with many tasks floored by C>=1 (documented) |
 | 2026-12-07 | C2 | Done. 600 cross-check runs vs her simulate(): 0 mismatches |
 | 2026-12-07 | C3 | Done. Overload example drains 18 ticks after window end |
+| 2026-12-07 | C4 | Done. Yield low for highest-priority targets; E1 must state target index and kept count |
 | | | |

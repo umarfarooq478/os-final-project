@@ -1,0 +1,10 @@
+test_built_scenarios_valid_and_counts (tests.test_C4_scenarios.C4.test_built_scenarios_valid_and_counts) ... 
+[C4] 200 seeds, old (2,6) -> new (1,4): kept 26, rejected {'old_violated': 65, 'too_short': 29, 'trivially_safe': 80}
+ok
+test_override (tests.test_C4_scenarios.C4.test_override) ... ok
+test_violations_by_hand (tests.test_C4_scenarios.C4.test_violations_by_hand) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.166s
+
+OK
