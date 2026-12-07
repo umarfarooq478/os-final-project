@@ -1,0 +1,1 @@
+Lemma 4 (U<1) cases 1065 violations of the idle-time bound 0 worst ratio actual/bound 0.944

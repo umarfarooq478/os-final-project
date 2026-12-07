@@ -1,0 +1,3 @@
+Lemma1 window-count cases 191160 bad 0
+Theorem1 random-set cases 4000 bad 0
+Theorem2 d_rob cases (old-contract histories) 18836 bad 0

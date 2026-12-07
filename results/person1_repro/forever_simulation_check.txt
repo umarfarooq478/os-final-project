@@ -1,0 +1,2 @@
+{'sets': 600, 'lemma3_bad': 0, 'periodic_bad': 0, 'finite_bad': 0, 'maxn': 2, 'u1': 51, 'contracts_satisfied': 4221, 'contracts_violated': 1116}
+reduction tested 471 bad 0
