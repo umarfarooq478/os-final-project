@@ -2,7 +2,8 @@
 
 **Project A20:** when a weakly-hard task is switched to a *stricter* contract, when is the switch safe given the misses that already happened, and can a history-aware scheduler shorten the wait?
 **Your part (Person 2):** history representation, preparation mechanism, simulator, experiments.
-**Source documents:** `docs/` (guides in `docs/guides`, Fakhiha's work in `docs/person1`, Yumna's in `docs/person3`).
+**Source documents:** `docs/` (guides in `docs/guides`, Fakhiha's work in `docs/person1`, Yumna's in `docs/person3`), and Fakhiha's scripts in `reference/person1_checks/`.
+**Which source wins:** the three reading guides were only starting points. Where they differ from the later work (Fakhiha's Research template, Definitions Sheet, Explained Simply, her scripts; Yumna's Research template and "What I Did"), **the later work wins**. This plan has been updated that way.
 
 ---
 
@@ -27,6 +28,8 @@
   results/        saved experiment outputs (csv/txt) + the config that made them
   docs/           PDFs (already there) + notes you write (docs/*.md)
   decisions.md    copy of the decisions log, kept up to date
+  reference/person1_checks/   Fakhiha's 5 scripts + saved outputs, UNTOUCHED (never edit)
+  tests/reference_person1.py  verbatim copies of her simulate()/rand_taskset() for cross-checks (task C2)
   ```
 - Run one task's check with `python -m unittest tests.test_<TaskID>_<name> -v`. Run everything with `python -m unittest discover -s tests -v`.
 
@@ -34,18 +37,19 @@
 
 ## 1. Summary table
 
-Critical path: **A1 → A2 → B1/B2 → C1 → C2 → C3 → C4 → C5 → C6 → D1 → D2 → E1 → E2/E3 → E5 → F2.**
-Minimum useful by the **Dec 9 presentation**: A1, A2, B1, B2, B3 (and C6 if possible). C6 is the demo of the running example.
+Critical path: **A1 → A2 → A3 → B1/B2 → C1 → C2 → C3 → C4 → C5 → C6 → D1 → D2 → E1 → E2/E3 → E5 → F2.**
+Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if possible). C6 is the demo of the running example.
 
 | ID | Task | Depends on | Est. | Done |
 |----|------|-----------|------|------|
 | A1 | Agreement round (messages to Fakhiha & Yumna) | — | 1 h | [ ] |
 | A2 | Repo skeleton + conventions | — | 1 h | [ ] |
-| B1 | `Contract` + `stricter_than()` | A2 | 2 h | [ ] |
+| A3 | Reproduce Fakhiha's checks | A2 | 0.5 h | [x] done by Claude 2026-12-07 |
+| B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [ ] |
 | B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2, (A1: D1) | 3 h | [ ] |
 | B3 | History-representation comparison table | B2 | 3 h | [ ] |
 | C1 | Task model + random task-set generator | A2, (A1: D3) | 2 h | [ ] |
-| C2 | Fixed-priority preemptive engine (job-continue) | C1 | 4 h | [ ] |
+| C2 | Fixed-priority preemptive engine (job-continue) | C1, A3 | 4 h | [ ] |
 | C3 | Execution-time models + transient-overload injector | C2, (A1: D3) | 2 h | [ ] |
 | C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [ ] |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [ ] |
@@ -59,7 +63,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, B1, B2, B3 (and C6 if poss
 | E3 | Experiment: mechanism vs baselines | E1, D3 | 3 h | [ ] |
 | E4 | Experiment: execution times below WCET / overruns | E1, (A1: D3) | 3 h | [ ] |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
-| F1 | Hand simulator outputs to Fakhiha for her proof check | C6, E2 | 1 h | [ ] |
+| F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
 | F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1 | 3 h | [ ] |
 
 ---
@@ -97,6 +101,23 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, B1, B2, B3 (and C6 if poss
 **Assumptions the theory uses (A1–A5):** single core, fixed-priority preemptive, independent periodic tasks with known offsets, constrained deadlines (`D ≤ T`), integer WCETs that every job uses in full, `U ≤ 1`; job-continue (a late job still finishes, a miss is just outcome `X`); only the contract changes at the switch (earlier misses came from a transient event that has ended); history satisfies the old contract and has ≥ `k′−1` outcomes; the switch happens at an instant when no job is pending (the wait for such an instant is reported separately from `d`).
 **Not proven by Fakhiha:** that execution times below WCET cannot add misses under job-continue. Your simulator is the first place this gets exercised.
 
+### What Fakhiha's scripts already give you (`reference/person1_checks/`, re-run in A3: all outputs identical)
+
+| Script | Checks | How you use it |
+|---|---|---|
+| `thm5_theorem5_check.py` | Thm 5 formula vs brute force, `m ≤ 8`, `q ≤ 14`, 5,236 cases. Method: the minimum number of met jobs in any `q`-window of sequences obeying `(n of m)`, found with a 1-padded word; **not** an enumeration up to a fixed length | Cross-check for B1 (answers decision D9) |
+| `safety_closed_forms_check.py` | Optimistic/robust conditions, `d_opt`, `d_rob`, sandwich, by enumerating futures. Ranges: `k′ = 2…6`, all `a′ < k′`, **all** histories of length `k′−1…k′+2` = exactly 4,800 cases (not filtered by an old contract) | Reference for B2 |
+| `safety_independent_recheck.py` | Lemma 1 window counts (191,160), Theorem 1 on 4,000 random future sets, `d_rob` on histories that satisfy a real old contract (18,836; `k′ = 2…5`, `k_old = 2…6`) | Reference for B2 |
+| `forever_simulation_check.py` | Her simulator `simulate()`; Lemma 3, Theorem 4, Corollary 4 (5,337 contracts), Lemma 2 (471 runs) | Reference engine for C2; overload semantics for C3 |
+| `idle_bound_check.py` | Lemma 4 idle-time bound (1,065 runs, worst actual/bound ratio 0.944) | Reference for idle-instant logic in C2/C5 |
+
+**Her simulator's model (use it as the compatibility baseline):** `simulate(tasks, offs, horizon, overload=None)`. Tasks are `(C, D, T)` tuples with `C ≤ D ≤ T`; **priority = list index, task 0 highest** (not necessarily rate-monotonic); unit ticks; every job runs exactly `C`; job-continue; a job is `X` if it finishes after its absolute deadline. `overload = (task, t_lo, t_hi, extra)`: jobs of that **one task** released in `[t_lo, t_hi)` run `C + extra`. Returned outcome lists contain only jobs that have **finished**. Her random sets have 2–4 tasks, periods from `{2,3,4,5,6,8,10,12,24}`, `C` random in `[1, T]`, `D` random in `[C, T]`, random offsets, `U ≤ 1`.
+
+**Notes about her files:**
+- The scripts run their checks at the top level, so they cannot be imported. Cross-checks copy the needed function bodies verbatim into `tests/reference_person1.py` with attribution. Do not edit the originals.
+- **Idle instants:** her scripts count a tick as idle only when nothing is pending **and nothing is released at that tick** (`W[t] == 0` is measured after releases). The theory (Lemma 2, residual offsets `0 ≤ o_j < T_j`) also allows an instant just *before* a release. Your engine uses the theory definition: carry-over work from earlier ticks is 0 *before* the releases at tick `t`. Her notion is a subset of yours. Tell Fakhiha if you want the two aligned.
+- Her `safety_independent_recheck.py` header mentions a `lemma_check.py` that is not in the zip. It is probably `safety_closed_forms_check.py` renamed. Cosmetic.
+
 ---
 
 ## 3. Decisions log (fill in as agreed)
@@ -113,7 +134,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | D6 | Admission test for boosting a task: exact-WCET look-ahead over a horizon, or a sufficient response-time test? | Fakhiha | Exact-WCET look-ahead over two hyperperiods; record its cost | |
 | D7 | Single core only (matches A1)? | Yumna | Yes. Multi-core is out of scope | |
 | D8 | Is `matplotlib` allowed for plots, or must results be tables only? | Group | Allowed for E5 only; core stays stdlib | |
-| D9 | What sequence length did Fakhiha's brute force use for the "stricter" check (Thm 5), and may you copy her scripts? | Fakhiha | Use `L = m + q` and mark it as finite evidence, not a proof | |
+| D9 | *(answered by her scripts)* The Thm 5 check uses a 1-padded minimum-ones search, not a fixed length. May you copy function bodies from her scripts into tests with attribution? | Fakhiha | Yes, with attribution; originals untouched | Method answered 2026-12-07; ask only about the copying |
 
 ---
 
@@ -122,8 +143,8 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 ### A1 — Agreement round
 - **Depends on:** nothing.
 - **Inputs:** section 3 of this file; Yumna's open list (she is waiting on D1 and on your simulator results); Fakhiha's limits list.
-- **Do:** send one message to Fakhiha and Yumna listing D1–D9 with the defaults. Ask Fakhiha for her `a20_person1_checks` folder (5 scripts, `results/`, `README.md`); it is **not** in the PDFs.
-- **Output:** section 3 filled in, copied to `decisions.md`. If Fakhiha's scripts arrive, put them in `reference/person1_checks/` untouched.
+- **Do:** send one message to Fakhiha and Yumna listing D1–D9 with the defaults. Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
+- **Output:** section 3 filled in, copied to `decisions.md`. Nothing else; her scripts are already in `reference/person1_checks/`.
 - **Acceptance check:** every D1–D9 row has an answer *or* an explicit "default accepted" with a date. If someone has not replied, write "no reply, default used".
 - **🗣️ Discuss first:** this task *is* the discussion. D1 and D3 matter most because B2, C3 and D1 depend on them.
 - **If blocked:** continue with the defaults and mark outputs "uses default Dn". Do not wait.
@@ -134,19 +155,27 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Output:** the folders and files above, plus `tests/test_A2_smoke.py` with one trivial passing test.
 - **Acceptance check:** `python -m unittest discover -s tests -v` passes, and `python -c "import a20"` works from the repo root.
 
+### A3 — Reproduce Fakhiha's checks
+- **Depends on:** A2 (layout only; her files are already in `reference/person1_checks/`).
+- **Do:** from inside `reference/person1_checks/` run each of the 5 scripts with `python3 -I <script>.py`, save the output to `results/person1_repro/<script>.txt`, and diff it against `reference/person1_checks/results/`.
+- **Output:** `results/person1_repro/*.txt` and `results/person1_repro/README.md`.
+- **Acceptance check:** every diff is empty (counts identical).
+- **Status: done by Claude on 2026-12-07** in a fresh container. All five outputs are identical. Run times were 59 s, 32 s, under 1 s, 5 s and 2 s (the scripts' README says "a few minutes" for the last two). Re-run on your own machine only if you want your own confirmation. If any diff is ever non-empty, tell Fakhiha before building on her numbers.
+
 ### B1 — `Contract` and `stricter_than()`
-- **Depends on:** A2.
-- **Inputs:** section 2 ("Stricter", "Stricter test vectors").
+- **Depends on:** A2, A3.
+- **Inputs:** section 2 ("Stricter", "Stricter test vectors"), `reference/person1_checks/thm5_theorem5_check.py`.
 - **Do:** in `a20/contract.py` implement
   - `Contract(a, k)` with validation `0 ≤ a < k`.
   - `satisfies(seq, contract)`: true if every window of `k` outcomes has ≤ `a` misses; raise or return `None` for sequences shorter than `k` (undefined, per Fakhiha §1).
   - `stricter_than(new, old)` using the Thm 5 formula from section 2.
-  - A brute-force `stricter_than_bruteforce(new, old, L)` that enumerates all `{M,X}` sequences of length `L`.
+  - `stricter_than_bruteforce(new, old, L)`: enumerates all `{M,X}` sequences of length `L` (an **independent** check, written by you).
+  - `min_met_in_window(n, m, q)`: the minimum number of met jobs in any `q`-window of a sequence obeying `(n of m)`, using the 1-padded-word idea from her script (copy with attribution, or re-derive). Then `p ≤ min_met_in_window(n, m, q)` is her brute-force form of the "harder" test.
 - **Output:** `a20/contract.py`, `tests/test_B1_contract.py`.
 - **Acceptance check:**
   1. All "Stricter test vectors" from section 2 give the stated answers (including reflexive = true and `(1,3)` / `(2,7)` incomparable in both directions).
-  2. Formula and brute force agree on every pair with `m ≤ 6`, `q ≤ 10`, `L = m + q`. Expected mismatches: **0**. (Fakhiha used `m ≤ 8`, `q ≤ 14` with no mismatches. Your range is smaller only to keep Python fast.) Print the number of cases checked.
-- **🗣️ Discuss first:** D9 (which `L` she used).
+  2. (a) Formula vs `min_met_in_window` over `m ≤ 8`, `q ≤ 14`: expected **5,236 cases and 0 mismatches** (her script does this in under a second). (b) Formula vs your own `stricter_than_bruteforce` over `m ≤ 6`, `q ≤ 10`, `L = m + q`: expected **0** mismatches (finite-length evidence, not a proof). Print the number of cases checked in both.
+- **🗣️ Discuss first:** nothing new (D9 is answered; only the copy permission remains).
 
 ### B2 — History, safety checks, `d_opt` and `d_rob`
 - **Depends on:** A2. Uses D1 only to decide which of the two checks is the "default" for later tasks.
@@ -160,7 +189,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Output:** `a20/history.py`, `tests/test_B2_history.py`.
 - **Acceptance check:**
   1. The four rows of the section 2 test-vector table give exactly the stated `d_opt` and `d_rob`.
-  2. Closed forms equal `d_bruteforce` for every `k′ ≤ 6`, every `a′ < k′`, every history of length `k′−1 … k′+2` over `{M,X}`. Expected mismatches: **0**. Print the case count. (Fakhiha reports 4,800 cases; your count may differ because you may or may not filter by an old contract. Zero mismatches is what matters.) Run it twice: once on all histories, once only on histories that satisfy a chosen old contract such as `(a′+1, k′)`, and report both counts.
+  2. Closed forms equal `d_bruteforce` for every `k′ ≤ 6`, every `a′ < k′`, every history of length `k′−1 … k′+2` over `{M,X}`. Expected mismatches: **0**. Print the case count. (With these exact ranges the unfiltered count is **4,800**, the same as her `safety_closed_forms_check.py`; if yours differs, your enumeration differs from hers, so find out why. For the old-contract run, her `safety_independent_recheck.py` uses `k′ = 2…5`, `k_old = 2…6`, history lengths `k′−1…k′+2` and gets **18,836**; using the same ranges you should get the same count. Zero mismatches is what matters.) Run it twice: once on all histories, once only on histories that satisfy a chosen old contract such as `(a′+1, k′)`, and report both counts.
   3. `d_opt ≤ d_rob` for every case.
   4. `safe_robust` implies `safe_optimistic` for every case (the "sandwich").
 - **If a check fails:** do **not** change the test. This is a real finding. Write it down in `docs/findings.md` and tell Fakhiha.
@@ -187,31 +216,34 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
   - UUniFast for utilisations, integer periods drawn from `period_range`, `C = max(1, round(u·T))`, `D = T` (or random in `[C, T]` when `constrained` is set), offsets in `[0, T−1]`, rate-monotonic priorities (shorter period = higher priority; break ties by index).
   - Return the *actual* `U` (rounding changes it) and reject sets with `U > 1`.
   - `hyperperiod(tasks)`.
+  - `generate_person1_style(seed)`: reproduces **her** random-set distribution (2–4 tasks, periods from `{2,3,4,5,6,8,10,12,24}`, `C` in `[1,T]`, `D` in `[C,T]`, random offsets, `U ≤ 1`, priority = index, no sorting) so your results are comparable with hers and C2 can be cross-checked on identical inputs.
+  - In `generate_taskset`, sort tasks by period so that **index order is rate-monotonic** (priority = index, the same convention as her simulator).
 - **Output:** `a20/tasks.py`, `tests/test_C1_tasks.py`.
-- **Acceptance check:** same seed gives an identical set; 1,000 generated sets all have `D ≤ T`, `C ≥ 1`, `0 ≤ offset < T`, `U ≤ 1`; mean actual `U` is within 0.05 of `u_target` over those sets. (The period range 2–24 mirrors Fakhiha's tests so hyperperiods stay small.)
+- **Acceptance check:** same seed gives an identical set; 1,000 generated sets all have `D ≤ T`, `C ≥ 1`, `0 ≤ offset < T`, `U ≤ 1`; mean actual `U` is within 0.05 of `u_target` over those sets. (The period range 2–24 mirrors Fakhiha's tests so hyperperiods stay small.) `generate_person1_style` also gives identical sets for identical seeds and always satisfies `C ≤ D ≤ T` and `U ≤ 1`.
 
 ### C2 — Fixed-priority preemptive engine (job-continue)
-- **Depends on:** C1.
+- **Depends on:** C1, A3.
 - **Do:** in `a20/engine.py` implement a tick-by-tick simulator for one core:
   - Each tick the highest-priority ready job runs. Jobs of one task run in release order.
   - Job-continue: a job that passes its deadline keeps running to completion; its outcome is `X` if `finish > release + D`, else `M`.
   - Record per job: task, release, finish, outcome, response time.
-  - `idle_instants(run)`: ticks at the boundary where **no job is pending** (all released jobs finished).
+  - `idle_instants(run)`: ticks `t` where the work carried over from earlier ticks is 0 **before** the releases of tick `t` (theory definition, see section 2). Also return `idle_ticks_strict` (nothing pending and nothing released at `t`), which is the notion her scripts use, so you can compare with her `idle` list.
   - Per-task outcome strings in release order.
-  - Priority lookup must be a function `priority(job, state)`, not a fixed field, so D2 can plug in dynamic priorities.
+  - Priority lookup must be a function `priority(job, state)`, not a fixed field, so D2 can plug in dynamic priorities. The default is **task index order (task 0 highest)**, the same as her simulator.
 - **Output:** `a20/engine.py`, `tests/test_C2_engine.py`.
 - **Acceptance check (exact):**
   1. Tasks `τ1 = (C 1, T 4)`, `τ2 = (2, 6)`, `τ3 = (3, 12)`, `D = T`, all offsets 0, priorities `τ1 > τ2 > τ3`: over 24 ticks every job of every task is `M`, and the maximum response time of `τ3` is **10** (this is the worked RTA example from Guide 1).
   2. A task with `C = 3, T = 4, D = 2`: every outcome is `X`, yet every job still has a finish time (`finish = release + 3` when alone). This proves job-continue.
   3. A single task `C = 1, T = 4`: the processor is idle with nothing pending at ticks 1, 2, 3 of every period.
   4. Two runs with the same inputs give identical outputs.
+  5. **Cross-check against her simulator:** on 300 sets from `generate_person1_style` (fixed seed), with and without an overload `(task, t_lo, t_hi, extra)`, over horizon `40 × hyperperiod`, your per-task outcome lists equal the output of her `simulate()` (copied verbatim into `tests/reference_person1.py`). Compare only jobs that have finished in both (her lists contain only finished jobs). Expected mismatches: **0**. If there is one, do not "fix" the test: find which side is wrong and tell Fakhiha.
 
 ### C3 — Execution-time models and transient-overload injector
 - **Depends on:** C2. Uses D3.
 - **Do:** in `a20/execmodels.py`:
   - `ExactWCET`: every job takes `C`.
   - `RandomBelowWCET(seed, low_frac, p_overrun, overrun_frac)`: uniform integer in `[ceil(low_frac·C), C]`, and with probability `p_overrun` take `C + ceil(overrun_frac·C)` instead.
-  - `inject_overload(taskset, start, length, factor)`: during `[start, start+length)` the jobs released take `factor × C`. This produces the **transient event** that Fakhiha's assumption A3 says causes the history's misses.
+  - `inject_overload(task, t_lo, t_hi, extra)`: jobs of that task released in `[t_lo, t_hi)` run `C + extra` ticks. This is exactly her overload semantics (so C2's cross-check can use it) and produces the **transient event** that her assumption A3 says causes the history's misses. Several overloads may be combined if you need a larger burst.
   - Make the engine accept an execution-time model.
 - **Output:** `a20/execmodels.py`, engine hook, `tests/test_C3_execmodels.py`.
 - **Acceptance check:** `ExactWCET` reproduces the C2 outputs exactly; `RandomBelowWCET` with a fixed seed is reproducible and never returns `< 1`; with `p_overrun = 0` no job exceeds `C`; an injected overload on the C2 acceptance task set produces at least one `X` in the window and none after the system has drained (state how many ticks it took).
@@ -292,7 +324,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 ### E2 — Experiment H1
 - **Depends on:** E1.
 - **Hypothesis H1 (from the research template):** `d_rob` is longer than the exact (oracle) delay on a measurable share of task sets, so the gap between the bounds is worth closing.
-- **Do:** run the exact-WCET experiment over at least 1,000 scenarios across several contract pairs. Report share with `d_rob > oracle`, mean and maximum gap, and the same for `d_opt` vs oracle.
+- **Do:** run the exact-WCET experiment over at least 1,000 scenarios across several contract pairs. Report share with `d_rob > oracle`, mean and maximum gap, and the same for `d_opt` vs oracle. **Important caveat from Fakhiha's Remark:** under A1–A5 the future is one known sequence, so the exact earliest switch can be computed offline; the two bounds matter when the future is *not* known exactly (execution times below WCET, unknown offsets) or when the scheduler reacts to history. So state clearly that in exact-WCET mode you compare the bounds with a value an online system would not have, and repeat the share with variable execution times (E4) before concluding anything about H1.
 - **Output:** `results/h1.csv`, `results/h1.config.json`, `results/h1_summary.md`.
 - **Acceptance check:** the summary states the share as a number with the scenario count, says plainly whether H1 is **supported, not supported or inconclusive**, and lists any scenario where the oracle was outside `[d_opt, d_rob]` (that would be a bug or a finding; investigate before reporting).
 
@@ -316,8 +348,8 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 
 ### F1 — Hand simulator outputs to Fakhiha
 - **Depends on:** C6, E2.
-- **Do:** send Fakhiha `results/m1_running_example.txt`, the B2 brute-force case counts, and E2's oracle-vs-bounds result so she can do her week-4 "check proofs against simulator results" step.
-- **Output:** `docs/handoff_to_person1.md` listing each of her claims you tested (Lemma 1, Corollaries 1–3, Theorem 2, sandwich) and the result of each, plus anything you could not test (for example Theorem 4/5, the "forever" argument, unless you implemented it).
+- **Do:** her scripts already test Lemma 1, Corollaries 1–3, Theorem 2, Lemma 2–4 and Corollary 4 on exact WCET with her own simulator. Send Fakhiha `results/m1_running_example.txt`, your B2 case counts, the C2 cross-check result, and E2/E4 results, and say which of her claims your **independent code re-confirms** and which results are **new** (variable execution time, the mechanism) so she can do her week-4 "check proofs against simulator results" step.
+- **Output:** `docs/handoff_to_person1.md` listing each of her claims (Lemma 1, Corollaries 1–3, Theorem 2, sandwich, Lemma 2–4, Corollary 4) as *re-confirmed independently / new evidence / not tested*, with the file that shows it. Theorem 4/5 (the "forever" test) is *not tested* unless you implemented it.
 - **Acceptance check:** every row says *tested / not tested*, with the test file or result file name. Her reply is recorded at the bottom.
 
 ### F2 — Write-up input for Yumna
@@ -336,10 +368,13 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 
 - Fakhiha's Research template says "Four points" but lists three; Section 5 heading appears twice; `[Axx]`, title and names are still placeholders.
 - Guide 2 says "jobs since last miss" works for the robust rule only when `a = 1`. By Fakhiha's closed form it seems to work for every `a′ ≥ 1`. Verify in B3.
-- Fakhiha's "forever" test (Theorem 5) and the fresh-start lemma are not part of your tasks. F1 asks whether you want to implement them; do so only after E3 if time remains.
+- Fakhiha's scripts check the "forever" argument (Lemma 2–4, Corollary 4) but there is no standalone function that *certifies* a post-switch schedule (Theorem 5). It is not one of your tasks; implement it only after E3 if time remains.
+- Her scripts' README says the last two take "a few minutes"; they took seconds in the re-run (A3). Her `safety_independent_recheck.py` header mentions a missing `lemma_check.py`. Both cosmetic.
+- Her simulator treats priority as list index (not rate-monotonic) and counts an idle tick only when nothing is released at that tick; see section 2.
 
 ## 6. Done log
 
 | Date | Task | Note |
 |------|------|------|
+| 2026-12-07 | A3 | Claude re-ran all five of Fakhiha's scripts; outputs identical to her saved results (`results/person1_repro/`) |
 | | | |
