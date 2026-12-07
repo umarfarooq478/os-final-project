@@ -48,7 +48,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | A1 | Agreement round (messages to Fakhiha & Yumna) | — | 1 h | [ ] |
 | A2 | Repo skeleton + conventions | — | 1 h | [x] done 2026-12-07 |
 | A3 | Reproduce Fakhiha's checks | A2 | 0.5 h | [x] done by Claude 2026-12-07 |
-| A4 | Verify the claim "smaller execution times add no misses" (literature + proof, with Fakhiha) | A2 | 2 h | [ ] citation checked only |
+| A4 | Verify the claim "smaller execution times add no misses" (literature + proof, with Fakhiha) | A2 | 2 h | [x] own proof written, not reviewed by Fakhiha, paper not read |
 | B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [x] done 2026-12-07 |
 | B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [x] done 2026-12-07 |
 | B3 | History-representation comparison table | B2 | 3 h | [x] done 2026-12-07 |
@@ -65,7 +65,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | E1 | Experiment harness | PM2, C5 | 3 h | [x] done 2026-12-07 |
 | E2 | Experiment H1 (are the bounds far apart?) | E1 | 2 h | [x] done 2026-12-07 (exact WCET) |
 | E3 | Experiment: mechanism vs baselines | E1, PM3 | 4 h | [x] done 2026-12-07 (exact WCET) |
-| E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [ ] |
+| E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [x] E4a done 2026-12-07, E4b not done |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
 | F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1, A4 | 3 h | [ ] |
@@ -442,4 +442,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | E1 | Done. Smoke run byte-identical; yield low (5 of 40 seeds), use thousands of seeds in E2/E3 |
 | 2026-12-07 | E2 | Done: 1,658 scenarios kept, 713 with oracle; oracle < d_rob in 89.3%, = d_opt in 98.7%, never < d_opt. Fixed scenario builder (switch after transient, at idle instant) and oracle margin; C4/C5/PM2 numbers changed (see umar_tasks/GUIDE.md) |
 | 2026-12-07 | E3 | Done. Oracle-subset (713): mechanism mean delay 1.20 vs formula_rob 1.87, 0 crossing violations both; optimistic-guaranteed mode 525/525 held; no commit in 247 of 1,658; 17 replays per scenario |
+| 2026-12-07 | A4, E4a | A4: own proof (sustainability note), paper NOT read (proxy refused), Fakhiha review pending. E4a: plain FP 0 worse / 0 later in 1,658 scenarios; mechanism: 108 scenarios (414 jobs) with a job missed at reduced times but met at exact times, so E3 results do not automatically carry over. E4b (overruns) not done |
 | | | |

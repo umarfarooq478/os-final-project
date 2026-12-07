@@ -52,6 +52,8 @@ class MechResult:
     d_rob: Optional[int] = None
     others_violations: int = 0        # windows of OTHER tasks breaking their contracts, with mechanism
     others_violations_base: int = 0   # same without mechanism (counterfactual)
+    outcomes_all: dict = field(default_factory=dict)   # task -> outcome string of finished jobs (with mechanism)
+    finish_all: dict = field(default_factory=dict)     # task -> list of finish times in job order
 
 
 class Mechanism:
@@ -187,4 +189,6 @@ def run_mechanism(tasks, target: int, old: Contract, new: Contract, request_job:
                       (m.commit_job - m.ready_job) if (m.committed and m.ready_job is not None) else None,
                       sorted(m.boost), m.refused, m.log, hurt, m.ops, m.replays, outs, cv, av, fk, dopt, drob,
                       sum(len(violations(run.outcomes(j), c)) for j, c in m.others.items()),
-                      sum(len(violations(base.outcomes(j), c)) for j, c in m.others.items()))
+                      sum(len(violations(base.outcomes(j), c)) for j, c in m.others.items()),
+                      {i: run.outcomes(i) for i in range(len(tasks))},
+                      {i: [j.finish for j in sorted((x for x in run.jobs if x.task == i), key=lambda x: x.index)] for i in range(len(tasks))})

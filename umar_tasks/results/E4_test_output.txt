@@ -1,0 +1,10 @@
+/home/user/os-final-project/umar_tasks/tests/test_E4_exec_var.py:8: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/os-final-project/umar_tasks/configs/exec_var.json' mode='r' encoding='utf-8'>
+  cfg = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "configs", "exec_var.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+[E4a test] 63 scenarios: plain FP never worse and never later; mechanism anomalies 3
+.
+----------------------------------------------------------------------
+Ran 1 test in 4.291s
+
+OK

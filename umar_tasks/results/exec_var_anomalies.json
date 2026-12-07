@@ -1,0 +1,866 @@
+[
+ {
+  "seed": 447,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 522,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 702,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 10,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 1513,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 1694,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 12,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 1959,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 2242,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": 22,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 2383,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 3,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 2399,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 12
+ },
+ {
+  "seed": 2611,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,5)->(1,3)",
+  "exact_delay": 5,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 2631,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 2775,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 8
+ },
+ {
+  "seed": 2849,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 6,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 12
+ },
+ {
+  "seed": 3223,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 8,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 13
+ },
+ {
+  "seed": 3382,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 6,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 25
+ },
+ {
+  "seed": 3951,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 4599,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 4742,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 8,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 5273,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 5662,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 28,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 5695,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 5966,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 10,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 6039,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": 20,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 6043,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(2,5)->(1,3)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 6134,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 10,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 6308,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 7482,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 8,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 7898,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 29,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": null
+ },
+ {
+  "seed": 8519,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 8721,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": 5,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 11065,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 11295,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 23
+ },
+ {
+  "seed": 11561,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 3,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 7
+ },
+ {
+  "seed": 12255,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": 15,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 12518,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 8,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 12548,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 14,
+  "reduced_delay": 10
+ },
+ {
+  "seed": 12576,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,6)->(1,4)",
+  "exact_delay": 17,
+  "reduced_delay": 8
+ },
+ {
+  "seed": 12727,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 14,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 7
+ },
+ {
+  "seed": 12766,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 20,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 13196,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 13873,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": 6,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 14079,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": 8,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 14114,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 14502,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 3,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 14605,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,5)->(1,4)",
+  "exact_delay": 4,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 14721,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 15798,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 15895,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 16598,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 16940,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 17774,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 12,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 17818,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 18401,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 18566,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 10
+ },
+ {
+  "seed": 19015,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 19310,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 10,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 19445,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(2,5)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 19847,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 20103,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 9,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 20121,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 20650,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": 22,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 22121,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 15,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 22213,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(2,5)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 22825,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 23244,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 23372,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 6,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 23758,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 8,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 7
+ },
+ {
+  "seed": 24322,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": 20,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 24980,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 25071,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 3,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 25556,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 6,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 26957,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,5)->(1,4)",
+  "exact_delay": 10,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 27646,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 27841,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 27897,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 28942,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 9,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 29532,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 10,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 29849,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": 5,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 30263,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 30687,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 30702,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 14,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 31119,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": 9,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 32020,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 32676,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 6,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 30,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 33010,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 33247,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 5,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 6
+ },
+ {
+  "seed": 33971,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(2,5)->(1,3)",
+  "exact_delay": 7,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 34036,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 34154,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,8)->(1,5)",
+  "exact_delay": 8,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 34308,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 13,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 35031,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 11
+ },
+ {
+  "seed": 35112,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 6,
+  "pair": "(2,6)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 35284,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 35401,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 3,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 35433,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 7,
+  "pair": "(2,4)->(1,4)",
+  "exact_delay": null,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 35476,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 6,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 36044,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 36062,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 8,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 36117,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(2,5)->(1,4)",
+  "exact_delay": 12,
+  "reduced_delay": 2
+ },
+ {
+  "seed": 36607,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": 15,
+  "reduced_delay": 3
+ },
+ {
+  "seed": 36868,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 2,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": 13,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 37262,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 9,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 37590,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 14,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 38910,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(4,8)->(2,6)",
+  "exact_delay": 11,
+  "reduced_delay": 4
+ },
+ {
+  "seed": 39071,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 5
+ },
+ {
+  "seed": 39375,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 11,
+  "pair": "(3,7)->(1,6)",
+  "exact_delay": null,
+  "reduced_delay": 1
+ },
+ {
+  "seed": 39764,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 1,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 0
+ },
+ {
+  "seed": 39812,
+  "kind": "mechanism: a job is missed at reduced times but met at exact times",
+  "jobs": 4,
+  "pair": "(3,6)->(2,5)",
+  "exact_delay": null,
+  "reduced_delay": 8
+ }
+]
