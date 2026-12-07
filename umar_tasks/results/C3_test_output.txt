@@ -1,0 +1,13 @@
+test_exact_equals_default (tests.test_C3_execmodels.C3.test_exact_equals_default) ... ok
+test_overload_creates_misses_then_drains (tests.test_C3_execmodels.C3.test_overload_creates_misses_then_drains) ... 
+[C3] overload task0 released in [0,12) extra 2: 4 X jobs, last missed job finishes at tick 30 (= 18 ticks after the window ends); no X after
+ok
+test_overload_semantics (tests.test_C3_execmodels.C3.test_overload_semantics) ... ok
+test_overrun_only_when_requested (tests.test_C3_execmodels.C3.test_overrun_only_when_requested) ... ok
+test_random_reproducible_and_bounds (tests.test_C3_execmodels.C3.test_random_reproducible_and_bounds) ... ok
+test_stacked_overloads (tests.test_C3_execmodels.C3.test_stacked_overloads) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.110s
+
+OK
