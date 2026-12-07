@@ -67,7 +67,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | E3 | Experiment: mechanism vs baselines | E1, PM3 | 4 h | [x] done 2026-12-07 (exact WCET) |
 | E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [x] E4a done 2026-12-07, E4b not done |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [x] done 2026-12-07 |
-| F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
+| F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [x] written 2026-12-07; her reply pending |
 | F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1, A4 | 3 h | [ ] |
 
 ---
@@ -444,4 +444,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | E3 | Done. Oracle-subset (713): mechanism mean delay 1.20 vs formula_rob 1.87, 0 crossing violations both; optimistic-guaranteed mode 525/525 held; no commit in 247 of 1,658; 17 replays per scenario |
 | 2026-12-07 | A4, E4a | A4: own proof (sustainability note), paper NOT read (proxy refused), Fakhiha review pending. E4a: plain FP 0 worse / 0 later in 1,658 scenarios; mechanism: 108 scenarios (414 jobs) with a job missed at reduced times but met at exact times, so E3 results do not automatically carry over. E4b (overruns) not done |
 | 2026-12-07 | E5 | Done: umar_tasks/results/tables.md, results/plots/fig1-6, CAPTIONS.md; regenerated identically |
+| 2026-12-07 | F1 | docs/handoff_to_person1.md written; reply from Fakhiha pending |
 | | | |

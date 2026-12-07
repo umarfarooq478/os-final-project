@@ -138,3 +138,8 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - Figures: 1 delay per policy (box plots), 2 crossing-violation share per policy (the reset baseline is the unsafe one), 3 histogram of d_rob minus oracle, 4 delay-vs-safety trade-off, 5 the MXX strip (d_opt 2, d_rob 3, wait_k 4, reset 0; computed with the closed forms), 6 mechanism at reduced vs exact times with the anomaly count.
 - Check: re-running regenerates identical `tables.md` (same md5 on two runs) and identical PNGs (md5 checked for the six figures).
 - Notes: the box plot and histogram show a few long outliers (oracle delays up to 42 jobs, d_rob minus oracle down to -41, scenarios where the future itself breaks the new contract for a long time); they are real rows of the CSV, not removed. The tables repeat the numbers of `h1_summary.md`, `mech_summary.md` and `exec_var_summary.md`; they agree.
+
+## F1 -- Hand-off to Fakhiha  (DONE, awaiting her reply)
+- Written: `docs/handoff_to_person1.md`: each of her claims marked re-confirmed independently / re-confirmed indirectly / partly tested / not tested, with the evidence file; the new evidence; three differences between her setup and mine (idle-instant definition, the 18,836 count, my switch-point rule); five questions (D5, D6, can the mechanism prove the first k'-1 jobs meet, review of the A4 proof, whether to implement Theorem 5). Her reply line at the bottom is empty.
+- Not tested by me: Lemma 2, Lemma 3, Lemma 4, Theorems 4 and 5, Corollary 4, the post-transition half of Theorem 3. Lemma 1 is only covered indirectly through Theorem 1.
+- To do: send her this file together with `results/m1_running_example.txt` (I cannot message her).
