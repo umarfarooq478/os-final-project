@@ -47,6 +47,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | A1 | Agreement round (messages to Fakhiha & Yumna) | — | 1 h | [ ] |
 | A2 | Repo skeleton + conventions | — | 1 h | [ ] |
 | A3 | Reproduce Fakhiha's checks | A2 | 0.5 h | [x] done by Claude 2026-12-07 |
+| A4 | Verify the claim "smaller execution times add no misses" (literature + proof, with Fakhiha) | A2 | 2 h | [ ] citation checked only |
 | B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [ ] |
 | B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [ ] |
 | B3 | History-representation comparison table | B2 | 3 h | [ ] |
@@ -66,7 +67,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [ ] |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
-| F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1 | 3 h | [ ] |
+| F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1, A4 | 3 h | [ ] |
 
 ---
 
@@ -187,6 +188,20 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Output:** `results/person1_repro/*.txt` and `results/person1_repro/README.md`.
 - **Acceptance check:** every diff is empty (counts identical).
 - **Status: done by Claude on 2026-12-07** in a fresh container. All five outputs are identical. Run times were 59 s, 32 s, under 1 s, 5 s and 2 s (the scripts' README says "a few minutes" for the last two). Re-run on your own machine only if you want your own confirmation. If any diff is ever non-empty, tell Fakhiha before building on her numbers.
+
+### A4 — Verify "smaller execution times add no misses"
+- **Depends on:** A2 (notes folder only). It needs no simulator, so it can be done in parallel with B and C.
+- **Why:** decision D3 rests on Fakhiha's expectation that execution times below WCET add no misses, but her own documents list it as *not proven*, and E4a only tests it on sampled scenarios. A test is not a verification. This task checks the claim itself so the paper can state it properly.
+- **Status so far (citation only):** the reference I had in mind is S. Baruah and A. Burns, "Sustainable Scheduling Analysis," 27th IEEE Real-Time Systems Symposium (RTSS 2006), Rio de Janeiro, pp. 159–168. A web search on 2026-12-07 confirmed the title, venue and pages ([York publication page](https://www.cs.york.ac.uk/rts/publications/Baruah2006.html), [PDF](https://cs.york.ac.uk/rts/static/papers/R:Baruah:2006.pdf)). **The PDF has not been opened and the theorem has not been read.** Also, that paper is about whether schedulability *tests* for hard deadlines stay valid when a system behaves better than specified. The claim we need is about **each job's finish time** under job-continue, which is stronger than "the test still passes".
+- **Do:**
+  1. Read the paper's treatment of fixed-priority preemptive scheduling and shorter execution times. Write down its exact statement, its assumptions, and whether it says anything about individual finish times or only about schedulability tests.
+  2. State the claim you need, precisely: *single core, fixed priority, preemptive, work-conserving, job-continue, fixed release times and offsets: if the execution time of any job is reduced, the finish time of no job increases.* Consequence: no job can go from met to missed, so no window gains a miss.
+  3. Either point to a theorem in the paper that implies it (give theorem number and page), or write your own proof. A starting idea: finish time of a job is the fixed point of its level-i busy-period equation, which is monotone in every execution time.
+  4. State the **scope**: this covers plain fixed priority only. It says nothing about the preparation mechanism, whose priorities depend on history; E4a tests that part.
+  5. Send it to Fakhiha. Ask her to review, and to update the two "not proven" lines in her documents if she agrees.
+- **Output:** `docs/sustainability_note.md` with: the precise claim, its assumptions, the proof or the theorem pointer, a citation block that says exactly what was read ("verified: yes/no, what I read"), the scope limits, and Fakhiha's reply with date.
+- **Acceptance check:** the note contains all of the above. If the paper only covers schedulability tests and gives no per-job statement, the note says so explicitly and relies on your own proof. If you cannot complete a proof, the note says "not proven" and the paper must keep calling it an experimental observation (E4 wording rule).
+- **🗣️ Discuss first:** ask Fakhiha whether she already has a proof or reference for this. If she does, this task becomes checking hers.
 
 ### B1 — `Contract` and `stricter_than()`
 - **Depends on:** A2, A3.
@@ -361,14 +376,14 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Acceptance check:** the summary has one table with all five metrics for all policies, a split of the mechanism's results by mode (`robust` vs `optimistic-guaranteed`), the share of `formula_opt` commits whose optimistic assumption failed, and includes the cases where the mechanism does **not** help (for example when the guard refuses). It must not claim a guarantee beyond the one written in `docs/mechanism.md`.
 
 ### E4 — Execution times below WCET (E4a) and overrun stress test (E4b)
-- **Depends on:** E1. (D3 is decided.)
+- **Depends on:** E1. (D3 is decided.) The paper wording below also depends on A4.
 - **Why:** Fakhiha's position (D3): the main results treat every job as using exactly its WCET, and a separate experiment looks at execution times below WCET. She expects this adds no misses. Her written documents (Definitions Sheet, Section 7 "Limits"; Research template, Section 5 "Not covered") still say it is **not proven**. This task turns the expectation into evidence. **Hypothesis H2:** for a fixed scenario, lowering execution times (never above WCET) never turns a met job into a missed one.
-- **An argument to give her for review (mine, not verified by the group):** in plain single-core fixed-priority preemptive scheduling with job-continue and fixed release times, the schedule is work-conserving and lower-priority jobs never delay higher-priority ones. So every job's finish time stays the same or gets earlier when execution times get shorter, no job can go from met to missed, and the miss count cannot grow. I recall this is the known "sustainability" property of uniprocessor fixed-priority scheduling (Baruah and Burns, 2006), but I have not read that paper here, so cite it only after checking it. **This argument does not cover the preparation mechanism.** Its priorities depend on the outcome history, so a shorter execution could change priorities and then change other jobs (a scheduling anomaly is possible). That is why the mechanism must be tested here.
+- **An argument (mine, not verified by the group; task A4 checks it and writes it up properly):** in plain single-core fixed-priority preemptive scheduling with job-continue and fixed release times, the schedule is work-conserving and lower-priority jobs never delay higher-priority ones. So every job's finish time stays the same or gets earlier when execution times get shorter, no job can go from met to missed, and the miss count cannot grow. I recall this is the known "sustainability" property of uniprocessor fixed-priority scheduling (Baruah and Burns, 2006), but I have not read that paper here, so cite it only after checking it. **This argument does not cover the preparation mechanism.** Its priorities depend on the outcome history, so a shorter execution could change priorities and then change other jobs (a scheduling anomaly is possible). That is why the mechanism must be tested here.
 - **E4a (main):** `RandomBelowWCET` with `p_overrun = 0` and times uniform in `[ceil(0.5·C), C]` (the D3 default). For each scenario run the **same** scenario (same releases, same seeds elsewhere) at exact WCET and at reduced times, under (i) plain fixed priority and (ii) the mechanism, and compare job by job.
 - **E4b (optional stress test):** overruns beyond WCET (`p_overrun = 0.05`, overrun to `C + ceil(0.5·C)`). An overrun breaks the definition of WCET, so this says nothing about the theory. Report it in its own section and never mix it into E4a.
 - **Output:** `results/exec_var.csv` and `results/exec_var.config.json` (E4a), `results/exec_overrun.csv` and its config (E4b, if done), `results/exec_var_summary.md`.
 - **Acceptance check:** the summary reports, for E4a: (1) the scenario count; (2) for plain fixed priority, the number of jobs whose outcome got **worse** (met to missed) at reduced times; expected **0**, and any non-zero value is a counterexample to the argument above (save the scenario so it can be replayed, and tell Fakhiha); (3) the same count for the mechanism, with every anomaly saved; (4) how often the oracle, `d_rob` safety and the mechanism's optimistic-mode guarantee still hold; (5) whether commit delays got longer, shorter or unchanged. "None found" is acceptable only with the scenario count stated. E4b results, if any, are in a separate section.
-- **Wording rule for the paper:** write "in N tested scenarios no job got worse at reduced execution times under plain fixed priority" and cite the argument only once Fakhiha has accepted it. Do **not** write "this does not affect our results" without that, because her own documents list it as unproven. If she now has a proof or a reference, ask her to add it to the Definitions Sheet and update those two "not proven" lines so the paper is consistent.
+- **Wording rule for the paper:** write "in N tested scenarios no job got worse at reduced execution times under plain fixed priority" and cite the argument only once A4's note is done and Fakhiha has accepted it. Do **not** write "this does not affect our results" without that, because her own documents list it as unproven. If she now has a proof or a reference, ask her to add it to the Definitions Sheet and update those two "not proven" lines so the paper is consistent.
 - **🗣️ Discuss first:** ask Fakhiha whether she has a proof or a reference for "smaller execution times do not add misses". If yes, E4a cites it. If no, E4a is evidence, not proof.
 
 ### E5 — Plots and tables
@@ -411,4 +426,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | A3 | Claude re-ran all five of Fakhiha's scripts; outputs identical to her saved results (`results/person1_repro/`) |
 | 2026-12-07 | D1 | Decided: test both robust and optimistic (reported by Umar; Yumna and Fakhiha still to be told) |
 | 2026-12-07 | D3 | Decided (Fakhiha's position via Umar): exact WCET in main results; below-WCET experiment E4a; overrun stress test E4b optional. Paper wording rule in E4 |
+| 2026-12-07 | A4 | Citation for Baruah & Burns, RTSS 2006, pp. 159–168 confirmed by web search (title, venue, pages). Paper not opened, theorem not read, claim not yet verified |
 | | | |
