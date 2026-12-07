@@ -1,0 +1,12 @@
+test_vs_person1 (tests.test_C2_engine.CrossCheck.test_vs_person1) ... 
+[C2 cross-check] runs=600 (with overload 300) outcome mismatches=0 pending/idle-tick mismatches=0
+ok
+test_deterministic (tests.test_C2_engine.Exact.test_deterministic) ... ok
+test_guide1_example (tests.test_C2_engine.Exact.test_guide1_example) ... ok
+test_idle (tests.test_C2_engine.Exact.test_idle) ... ok
+test_job_continue (tests.test_C2_engine.Exact.test_job_continue) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 6.327s
+
+OK
