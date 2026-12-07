@@ -50,9 +50,9 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [ ] |
 | B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [ ] |
 | B3 | History-representation comparison table | B2 | 3 h | [ ] |
-| C1 | Task model + random task-set generator | A2, (A1: D3) | 2 h | [ ] |
+| C1 | Task model + random task-set generator | A2 | 2 h | [ ] |
 | C2 | Fixed-priority preemptive engine (job-continue) | C1, A3 | 4 h | [ ] |
-| C3 | Execution-time models + transient-overload injector | C2, (A1: D3) | 2 h | [ ] |
+| C3 | Execution-time models + transient-overload injector | C2 | 2 h | [ ] |
 | C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [ ] |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [ ] |
 | C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [ ] |
@@ -63,7 +63,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | E1 | Experiment harness | D2, C5 | 3 h | [ ] |
 | E2 | Experiment H1 (are the bounds far apart?) | E1 | 2 h | [ ] |
 | E3 | Experiment: mechanism vs baselines | E1, D3 | 4 h | [ ] |
-| E4 | Experiment: execution times below WCET / overruns | E1, (A1: D3) | 3 h | [ ] |
+| E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [ ] |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
 | F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1 | 3 h | [ ] |
@@ -101,7 +101,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 **Stricter test vectors:** `(1,4)` is stricter than `(2,4)` and than `(2,8)`; `(2,4)` is *not* stricter than `(1,4)`; `(2,8)` is *not* stricter than `(1,4)`; `(1,3)` and `(2,7)` are incomparable (neither direction); every contract is stricter than itself.
 
 **Assumptions the theory uses (A1–A5):** single core, fixed-priority preemptive, independent periodic tasks with known offsets, constrained deadlines (`D ≤ T`), integer WCETs that every job uses in full, `U ≤ 1`; job-continue (a late job still finishes, a miss is just outcome `X`); only the contract changes at the switch (earlier misses came from a transient event that has ended); history satisfies the old contract and has ≥ `k′−1` outcomes; the switch happens at an instant when no job is pending (the wait for such an instant is reported separately from `d`).
-**Not proven by Fakhiha:** that execution times below WCET cannot add misses under job-continue. Your simulator is the first place this gets exercised.
+**Not proven by Fakhiha:** that execution times below WCET cannot add misses under job-continue. Your simulator is the first place this gets exercised. Fakhiha now expects it to be true (decision D3); E4a turns that expectation into evidence.
 
 ### What Fakhiha's scripts already give you (`reference/person1_checks/`, re-run in A3: all outputs identical)
 
@@ -130,7 +130,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 |---|----------|----------|----------------------|---------------|
 | D1 | Future-service assumption: **optimistic**, **robust**, or a middle option? | Yumna (owns the research question), Fakhiha | — | **DECIDED 2026-12-07: test both.** Tell Yumna and Fakhiha (Yumna's open list still has this item) |
 | D2 | Does the simulator enforce A5 (commit only at an idle instant, `s` = next release of the task)? How is the wait for an idle instant reported? | Fakhiha | Yes, enforce; report `wait_for_idle` separately from `d` | |
-| D3 | Execution-time model: exact WCET for validation runs and random-below-WCET plus occasional overruns for robustness runs. What overrun size and probability? | Fakhiha (her proofs assume exact WCET) | Exact WCET for B/C/D validation; E4 uses uniform in `[ceil(0.5·C), C]` and with probability 0.05 an overrun to `C + ceil(0.5·C)`. State these in the write-up | |
+| D3 | Execution-time model | Fakhiha | — | **DECIDED 2026-12-07 (Fakhiha's position, relayed by Umar):** treat every job as using exactly its WCET in the main results, and run a separate experiment with execution times below WCET (E4a). She expects this adds no misses. Her written documents still list it as *not proven*, so E4a is the evidence and the paper wording follows the rule in E4. Overruns above WCET are a separate optional stress test (E4b) |
 | D4 | Contract pairs: only strictly tighter requests. What to do with looser or incomparable ones? | Fakhiha, Yumna | Skip them and count how many were skipped (Fakhiha's sheet: "out of scope for now") | |
 | D5 | Mechanism: how is a task's *urgency* under the new contract defined? | Fakhiha (must agree with her lemma), Yumna | `urgency = a′ − m_{k′−1}(h)`; smaller = more urgent; `≤ 0` means the switch is blocked even if every new job meets | |
 | D6 | Admission test for boosting a task: exact-WCET look-ahead over a horizon, or a sufficient response-time test? | Fakhiha | Exact-WCET look-ahead over two hyperperiods; record its cost | |
@@ -148,7 +148,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 1. **Optimistic is conditional.** `d_opt` is safe only if the first `k′−1` new jobs actually meet. Never report it as "the safe delay". Always report next to it whether that assumption held (`opt_assumption_held`) and the hidden-violation count.
 2. **Keep the two results separate** in every table and figure (two columns, never one merged number).
 3. **The mechanism is what links them.** Its commit rule uses both (task D1).
-4. **Optimistic is weaker under variable execution times,** so E4 must test whether it still holds.
+4. **Execution times below WCET** are tested in E4a. The optimistic guarantee and the mechanism (whose priorities depend on history) are the parts that could be affected.
 
 **Where "test both" shows up in the tasks:**
 
@@ -169,10 +169,10 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 ### A1 — Agreement round
 - **Depends on:** nothing.
 - **Inputs:** section 3 of this file; Yumna's open list (she is waiting on D1 and on your simulator results); Fakhiha's limits list.
-- **Do:** send one message to Fakhiha and Yumna: (1) D1 is decided, test both (they need to know: Yumna's open list still asks for it, and the research question should mention both); (2) D2–D9 with their defaults. Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
+- **Do:** send one message to Fakhiha and Yumna: (1) D1 is decided, test both (they need to know: Yumna's open list still asks for it, and the research question should mention both); (2) D2 and D4–D9 with their defaults (D1 and D3 are decided). Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
 - **Output:** section 3 filled in, copied to `decisions.md`. Nothing else; her scripts are already in `reference/person1_checks/`.
 - **Acceptance check:** every D1–D9 row has an answer *or* an explicit "default accepted" with a date. If someone has not replied, write "no reply, default used".
-- **🗣️ Discuss first:** this task *is* the discussion. D3 matters most now, because C3 and E4 depend on it. D5 and D6 matter next (task D1).
+- **🗣️ Discuss first:** this task *is* the discussion. D1 and D3 are decided. D5 and D6 matter most now (task D1 uses them), then D2 (idle-instant rule) for task C5.
 - **If blocked:** continue with the defaults and mark outputs "uses default Dn". Do not wait.
 
 ### A2 — Repo skeleton
@@ -237,7 +237,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **🗣️ Discuss first:** none. Tell Yumna if the "jobs since last miss" row differs from Guide 2, since it affects D5.
 
 ### C1 — Task model and random task-set generator
-- **Depends on:** A2. D3 only for the execution-time field.
+- **Depends on:** A2.
 - **Do:** in `a20/tasks.py` implement `Task(C, T, D, offset, priority)` and `generate_taskset(n, u_target, seed, period_range=(2, 24), constrained=True)`:
   - UUniFast for utilisations, integer periods drawn from `period_range`, `C = max(1, round(u·T))`, `D = T` (or random in `[C, T]` when `constrained` is set), offsets in `[0, T−1]`, rate-monotonic priorities (shorter period = higher priority; break ties by index).
   - Return the *actual* `U` (rounding changes it) and reject sets with `U > 1`.
@@ -265,10 +265,10 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
   5. **Cross-check against her simulator:** on 300 sets from `generate_person1_style` (fixed seed), with and without an overload `(task, t_lo, t_hi, extra)`, over horizon `40 × hyperperiod`, your per-task outcome lists equal the output of her `simulate()` (copied verbatim into `tests/reference_person1.py`). Compare only jobs that have finished in both (her lists contain only finished jobs). Expected mismatches: **0**. If there is one, do not "fix" the test: find which side is wrong and tell Fakhiha.
 
 ### C3 — Execution-time models and transient-overload injector
-- **Depends on:** C2. Uses D3.
+- **Depends on:** C2. (D3 is decided: exact WCET for the main results, below-WCET in E4a.)
 - **Do:** in `a20/execmodels.py`:
   - `ExactWCET`: every job takes `C`.
-  - `RandomBelowWCET(seed, low_frac, p_overrun, overrun_frac)`: uniform integer in `[ceil(low_frac·C), C]`, and with probability `p_overrun` take `C + ceil(overrun_frac·C)` instead.
+  - `RandomBelowWCET(seed, low_frac, p_overrun, overrun_frac)`: uniform integer in `[ceil(low_frac·C), C]`, and with probability `p_overrun` take `C + ceil(overrun_frac·C)` instead. E4a uses `p_overrun = 0` (every time ≤ WCET, so the definition of WCET still holds). E4b uses `p_overrun > 0` and is only a stress test, because an overrun exceeds the WCET by definition.
   - `inject_overload(task, t_lo, t_hi, extra)`: jobs of that task released in `[t_lo, t_hi)` run `C + extra` ticks. This is exactly her overload semantics (so C2's cross-check can use it) and produces the **transient event** that her assumption A3 says causes the history's misses. Several overloads may be combined if you need a larger burst.
   - Make the engine accept an execution-time model.
 - **Output:** `a20/execmodels.py`, engine hook, `tests/test_C3_execmodels.py`.
@@ -360,11 +360,16 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Output:** `results/mech.csv`, `results/mech.config.json`, `results/mech_summary.md`.
 - **Acceptance check:** the summary has one table with all five metrics for all policies, a split of the mechanism's results by mode (`robust` vs `optimistic-guaranteed`), the share of `formula_opt` commits whose optimistic assumption failed, and includes the cases where the mechanism does **not** help (for example when the guard refuses). It must not claim a guarantee beyond the one written in `docs/mechanism.md`.
 
-### E4 — Execution times below WCET and overruns
-- **Depends on:** E1. Uses D3.
-- **Do:** repeat E3 with `RandomBelowWCET` and with overruns. This probes the open issue Fakhiha did not prove (smaller execution times may add misses under job-continue) and Goossens's "what breaks if execution times vary below WCET".
-- **Output:** `results/exec_var.csv`, `results/exec_var.config.json`, `results/exec_var_summary.md`.
-- **Acceptance check:** the summary reports (1) how often the exact-WCET predictions (oracle, `d_rob` safety, the mechanism's optimistic-mode guarantee) still hold, (2) any scenario where a smaller execution time **adds** a miss compared with the same scenario at exact WCET (save the scenario so it can be replayed), (3) which Fakhiha assumption each failure breaks. "None found" is acceptable only with the scenario count stated.
+### E4 — Execution times below WCET (E4a) and overrun stress test (E4b)
+- **Depends on:** E1. (D3 is decided.)
+- **Why:** Fakhiha's position (D3): the main results treat every job as using exactly its WCET, and a separate experiment looks at execution times below WCET. She expects this adds no misses. Her written documents (Definitions Sheet, Section 7 "Limits"; Research template, Section 5 "Not covered") still say it is **not proven**. This task turns the expectation into evidence. **Hypothesis H2:** for a fixed scenario, lowering execution times (never above WCET) never turns a met job into a missed one.
+- **An argument to give her for review (mine, not verified by the group):** in plain single-core fixed-priority preemptive scheduling with job-continue and fixed release times, the schedule is work-conserving and lower-priority jobs never delay higher-priority ones. So every job's finish time stays the same or gets earlier when execution times get shorter, no job can go from met to missed, and the miss count cannot grow. I recall this is the known "sustainability" property of uniprocessor fixed-priority scheduling (Baruah and Burns, 2006), but I have not read that paper here, so cite it only after checking it. **This argument does not cover the preparation mechanism.** Its priorities depend on the outcome history, so a shorter execution could change priorities and then change other jobs (a scheduling anomaly is possible). That is why the mechanism must be tested here.
+- **E4a (main):** `RandomBelowWCET` with `p_overrun = 0` and times uniform in `[ceil(0.5·C), C]` (the D3 default). For each scenario run the **same** scenario (same releases, same seeds elsewhere) at exact WCET and at reduced times, under (i) plain fixed priority and (ii) the mechanism, and compare job by job.
+- **E4b (optional stress test):** overruns beyond WCET (`p_overrun = 0.05`, overrun to `C + ceil(0.5·C)`). An overrun breaks the definition of WCET, so this says nothing about the theory. Report it in its own section and never mix it into E4a.
+- **Output:** `results/exec_var.csv` and `results/exec_var.config.json` (E4a), `results/exec_overrun.csv` and its config (E4b, if done), `results/exec_var_summary.md`.
+- **Acceptance check:** the summary reports, for E4a: (1) the scenario count; (2) for plain fixed priority, the number of jobs whose outcome got **worse** (met to missed) at reduced times; expected **0**, and any non-zero value is a counterexample to the argument above (save the scenario so it can be replayed, and tell Fakhiha); (3) the same count for the mechanism, with every anomaly saved; (4) how often the oracle, `d_rob` safety and the mechanism's optimistic-mode guarantee still hold; (5) whether commit delays got longer, shorter or unchanged. "None found" is acceptable only with the scenario count stated. E4b results, if any, are in a separate section.
+- **Wording rule for the paper:** write "in N tested scenarios no job got worse at reduced execution times under plain fixed priority" and cite the argument only once Fakhiha has accepted it. Do **not** write "this does not affect our results" without that, because her own documents list it as unproven. If she now has a proof or a reference, ask her to add it to the Definitions Sheet and update those two "not proven" lines so the paper is consistent.
+- **🗣️ Discuss first:** ask Fakhiha whether she has a proof or a reference for "smaller execution times do not add misses". If yes, E4a cites it. If no, E4a is evidence, not proof.
 
 ### E5 — Plots and tables
 - **Depends on:** E2, E3, E4. Uses D8.
@@ -397,6 +402,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - Fakhiha's scripts check the "forever" argument (Lemma 2–4, Corollary 4) but there is no standalone function that *certifies* a post-switch schedule (Theorem 5). It is not one of your tasks; implement it only after E3 if time remains.
 - Her scripts' README says the last two take "a few minutes"; they took seconds in the re-run (A3). Her `safety_independent_recheck.py` header mentions a missing `lemma_check.py`. Both cosmetic.
 - Her simulator treats priority as list index (not rate-monotonic) and counts an idle tick only when nothing is released at that tick; see section 2.
+- Her documents still say that smaller execution times are *not proven* safe, while her current position is that they add no misses. Ask her to make the documents say the same thing (see E4).
 
 ## 6. Done log
 
@@ -404,4 +410,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 |------|------|------|
 | 2026-12-07 | A3 | Claude re-ran all five of Fakhiha's scripts; outputs identical to her saved results (`results/person1_repro/`) |
 | 2026-12-07 | D1 | Decided: test both robust and optimistic (reported by Umar; Yumna and Fakhiha still to be told) |
+| 2026-12-07 | D3 | Decided (Fakhiha's position via Umar): exact WCET in main results; below-WCET experiment E4a; overrun stress test E4b optional. Paper wording rule in E4 |
 | | | |
