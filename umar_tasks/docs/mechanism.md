@@ -64,6 +64,6 @@ A1–A5 of the plan (single core, fixed priority, known offsets, exact integer W
 Is "the first k′−1 new jobs meet" something the mechanism can *prove* (my reading: yes under exact WCETs, because the look-ahead simulates the scheduler itself), or only *aim for*? The answer decides what the paper may claim.
 
 ## Confirmation (to fill in)
-- Fakhiha: guarantee sentences consistent with the theory? ___ (date ___)
+- Fakhiha (reply received 2026-12-07): (Q2) exact look-ahead as admission test is acceptable under A1-A5 and exact there; it stops being exact below WCET or if the scheduler reacts to history, then the look-ahead must simulate that same scheduler. (Q3) under A1-A5 with exact WCET the look-ahead can PROVE the first k'-1 new jobs meet; below WCET it can only aim for it, with the robust condition as fallback. (Q1 urgency and Q4 sustainability proof: sent to her, awaiting review.)
 - Yumna: ___ (date ___)
-- D5 (urgency, with the `< 0` correction) and D6 (exact look-ahead, two hyperperiods): confirmed? ___
+- D6 (exact look-ahead): confirmed by Fakhiha for exact WCET (2026-12-07). D5 (urgency, with the `< 0` correction): awaiting her check against Lemma 1.

@@ -9,7 +9,7 @@ Decision IDs D1-D9 are always *decisions*. Task IDs are A, B, C, PM, E, F.
 | D3 | Execution-time model | **DECIDED 2026-12-07** | Exact WCET in main results; below-WCET experiment E4a; overrun stress test E4b optional |
 | D4 | Looser / incomparable contract requests | open, default in use | Skip and count them |
 | D5 | Mechanism urgency definition | open, default in use | `urgency = a' - m_{k'-1}(h)`; smaller = more urgent; `<= 0` = blocked |
-| D6 | Admission test for boosting | open, default in use | Exact-WCET look-ahead over two hyperperiods |
+| D6 | Admission test for boosting | confirmed by Fakhiha for exact WCET (2026-12-07) | Exact-WCET look-ahead over two hyperperiods |
 | D7 | Single core only | open, default in use | Yes |
 | D8 | matplotlib allowed (E5 only) | open, default in use | Yes, for E5 only |
 | D9 | Copy function bodies from Fakhiha's scripts into tests with attribution | open, default in use | Yes, with attribution; originals untouched |
