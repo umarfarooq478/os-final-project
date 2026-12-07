@@ -1,6 +1,7 @@
 # A20 — Umar Farooq (Person 2) work plan (final, 2026-12-07)
 
-**Plan status:** final. Decision D1 is made: **test both the robust and the optimistic assumption** (see section 3b).
+**Plan status:** final. Decisions made: **D1 = test both the robust and the optimistic assumption** (section 3b) and **D3 = exact WCET in the main results plus a separate below-WCET experiment** (task E4). Still open, with defaults you can use: D2, D4–D9 (section 3). Task A4 (verify the below-WCET claim) is not done yet.
+**IDs:** `D1`–`D9` are always *decisions* (section 3). Tasks are `A`, `B`, `C`, `PM` (preparation mechanism), `E`, `F`.
 
 **Project A20:** when a weakly-hard task is switched to a *stricter* contract, when is the switch safe given the misses that already happened, and can a history-aware scheduler shorten the wait?
 **Your part (Person 2):** history representation, preparation mechanism, simulator, experiments.
@@ -39,7 +40,7 @@
 
 ## 1. Summary table
 
-Critical path: **A1 → A2 → A3 → B1/B2 → C1 → C2 → C3 → C4 → C5 → C6 → D1 → D2 → E1 → E2/E3 → E5 → F2.**
+Critical path: **A1 → A2 → A3 → B1/B2 → C1 → C2 → C3 → C4 → C5 → C6 → PM1 → PM2 → E1 → E2/E3 → E5 → F2.**
 Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if possible). C6 is the demo of the running example.
 
 | ID | Task | Depends on | Est. | Done |
@@ -57,13 +58,13 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [ ] |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [ ] |
 | C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [ ] |
-| D1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
-| D2 | Implement the preparation mechanism | D1, C2 | 5 h | [ ] |
-| D3 | Admission-guard test | D2 | 2 h | [ ] |
-| D4 | *(stretch)* DBP and job-class schedulers | C2, B2 | 4 h | [ ] |
-| E1 | Experiment harness | D2, C5 | 3 h | [ ] |
+| PM1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
+| PM2 | Implement the preparation mechanism | PM1, C2 | 5 h | [ ] |
+| PM3 | Admission-guard test | PM2 | 2 h | [ ] |
+| PM4 | *(stretch)* DBP and job-class schedulers | C2, B2 | 4 h | [ ] |
+| E1 | Experiment harness | PM2, C5 | 3 h | [ ] |
 | E2 | Experiment H1 (are the bounds far apart?) | E1 | 2 h | [ ] |
-| E3 | Experiment: mechanism vs baselines | E1, D3 | 4 h | [ ] |
+| E3 | Experiment: mechanism vs baselines | E1, PM3 | 4 h | [ ] |
 | E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [ ] |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
@@ -148,7 +149,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 **Traps to avoid:**
 1. **Optimistic is conditional.** `d_opt` is safe only if the first `k′−1` new jobs actually meet. Never report it as "the safe delay". Always report next to it whether that assumption held (`opt_assumption_held`) and the hidden-violation count.
 2. **Keep the two results separate** in every table and figure (two columns, never one merged number).
-3. **The mechanism is what links them.** Its commit rule uses both (task D1).
+3. **The mechanism is what links them.** Its commit rule uses both (task PM1).
 4. **Execution times below WCET** are tested in E4a. The optimistic guarantee and the mechanism (whose priorities depend on history) are the parts that could be affected.
 
 **Where "test both" shows up in the tasks:**
@@ -157,8 +158,8 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 |---|---|
 | B2 | Both checks and both delays, brute-force verified (already planned) |
 | C5 | `formula_opt` (unguarded, records `opt_assumption_held`) and `formula_rob` as separate policies |
-| D1 | Hybrid commit rule: commit at once if robust holds; else commit if optimistic holds **and** the guarantee test says the first `k′−1` new jobs will meet |
-| D2 | Records the `mode` used at each commit and checks the optimistic guarantee |
+| PM1 | Hybrid commit rule: commit at once if robust holds; else commit if optimistic holds **and** the guarantee test says the first `k′−1` new jobs will meet |
+| PM2 | Records the `mode` used at each commit and checks the optimistic guarantee |
 | E1 | CSV columns `mode` and `opt_assumption_held` |
 | E2 | How often the optimistic assumption holds by itself under plain fixed priority |
 | E3 | Results split by mode; unguarded `formula_opt` shown as a policy |
@@ -173,7 +174,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Do:** send one message to Fakhiha and Yumna: (1) D1 is decided, test both (they need to know: Yumna's open list still asks for it, and the research question should mention both); (2) D2 and D4–D9 with their defaults (D1 and D3 are decided). Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
 - **Output:** section 3 filled in, copied to `decisions.md`. Nothing else; her scripts are already in `reference/person1_checks/`.
 - **Acceptance check:** every D1–D9 row has an answer *or* an explicit "default accepted" with a date. If someone has not replied, write "no reply, default used".
-- **🗣️ Discuss first:** this task *is* the discussion. D1 and D3 are decided. D5 and D6 matter most now (task D1 uses them), then D2 (idle-instant rule) for task C5.
+- **🗣️ Discuss first:** this task *is* the discussion. D1 and D3 are decided. D5 and D6 matter most now (task PM1 uses them), then D2 (idle-instant rule) for task C5.
 - **If blocked:** continue with the defaults and mark outputs "uses default Dn". Do not wait.
 
 ### A2 — Repo skeleton
@@ -270,7 +271,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
   - Record per job: task, release, finish, outcome, response time.
   - `idle_instants(run)`: ticks `t` where the work carried over from earlier ticks is 0 **before** the releases of tick `t` (theory definition, see section 2). Also return `idle_ticks_strict` (nothing pending and nothing released at `t`), which is the notion her scripts use, so you can compare with her `idle` list.
   - Per-task outcome strings in release order.
-  - Priority lookup must be a function `priority(job, state)`, not a fixed field, so D2 can plug in dynamic priorities. The default is **task index order (task 0 highest)**, the same as her simulator.
+  - Priority lookup must be a function `priority(job, state)`, not a fixed field, so PM2 can plug in dynamic priorities. The default is **task index order (task 0 highest)**, the same as her simulator.
 - **Output:** `a20/engine.py`, `tests/test_C2_engine.py`.
 - **Acceptance check (exact):**
   1. Tasks `τ1 = (C 1, T 4)`, `τ2 = (2, 6)`, `τ3 = (3, 12)`, `D = T`, all offsets 0, priorities `τ1 > τ2 > τ3`: over 24 ticks every job of every task is `M`, and the maximum response time of `τ3` is **10** (this is the worked RTA example from Guide 1).
@@ -319,7 +320,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
   - Delays: `d_opt = 2`, `d_rob = 3`, `wait_k = 4`, reset = 0 with a hidden violation.
 - **Use:** this is your Dec 9 deliverable and the input to F1. Send the file to Yumna and Fakhiha.
 
-### D1 — Preparation-mechanism design note
+### PM1 — Preparation-mechanism design note
 - **Depends on:** C6, B3. Uses D5, D6. (D1 is decided: both assumptions.)
 - **Inputs:** Guide 2 §3.2 (5-step sketch), B3 table, decisions D1, D5, D6.
 - **Do:** write `docs/mechanism.md` (about one page) with:
@@ -333,31 +334,31 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Acceptance check:** the note contains pseudocode for steps 1–5, a worked run on `MXX` showing which jobs get boosted, a stated guarantee in one sentence with its assumptions, a guarantee stated **per mode** (`robust` and `optimistic-guaranteed`), and the answers to D5 and D6 it relies on. Fakhiha and Yumna have each confirmed the guarantee sentence is consistent with the theory (write their reply and date at the bottom).
 - **🗣️ Discuss first:** D5, D6. Ask Fakhiha: is "the first `k′−1` new jobs meet" something the mechanism can *prove*, or only *aim for*? The answer decides what you may claim.
 
-### D2 — Implement the preparation mechanism
-- **Depends on:** D1, C2.
+### PM2 — Implement the preparation mechanism
+- **Depends on:** PM1, C2.
 - **Do:** in `a20/mechanism.py`:
   - Dynamic priority hook for the engine: preparing jobs get a priority from `urgency`; all others keep rate-monotonic priority.
   - Admission guard per D6.
   - Logging of `t_request`, `t_commit`, idle wait, jobs boosted, and any job of **another** task that missed because of boosting.
   - Per-job overhead measure: count of operations per scheduling decision (report as a number, not nanoseconds).
-- **Output:** `a20/mechanism.py`, `tests/test_D2_mechanism.py`.
+- **Output:** `a20/mechanism.py`, `tests/test_PM2_mechanism.py`.
 - **Acceptance check:** on 200 random scenarios, (1) mechanism delay `≥ d_opt` always; (2) when the mechanism commits, no window ending ≥ `s` of the target task violates `(a′, k′)` among the crossing windows **or** the run reports it as a finding (never silently pass); (3) a log line is produced for every boost; (4) on the C6 example with a suitable task set the mechanism commits with delay in `[d_opt, d_rob]`; (5) in `optimistic-guaranteed` mode with exact WCET, the first `k′−1` new jobs of the target task all meet in every scenario (any exception is a finding to report, not a test to loosen). Print the share of scenarios where mechanism delay `< d_rob`.
 
-### D3 — Admission-guard test
-- **Depends on:** D2.
+### PM3 — Admission-guard test
+- **Depends on:** PM2.
 - **Do:** hand-build a 2–3 task scenario where boosting task `i` would make another task `j` break its **current** contract.
-- **Output:** `tests/test_D3_guard.py`.
+- **Output:** `tests/test_PM3_guard.py`.
 - **Acceptance check:** with the guard on, task `j` keeps its contract and the mechanism either refuses to boost or boosts less, so the commit is delayed; with the guard off the test shows `j` breaking its contract (this proves the guard matters). Both outcomes asserted.
 
-### D4 — *(stretch)* DBP and job-class schedulers
+### PM4 — *(stretch)* DBP and job-class schedulers
 - **Depends on:** C2, B2. Only if time allows.
 - **Do:** implement DBP (priority from distance to failure) and a Choi-style job-class scheduler as comparison schedulers. Write DBP's priority function in pseudocode first (Guide 2 question). Compute DBP distances for the `MXX` history under `(2,4)` and under `(1,4)`.
-- **Output:** `a20/schedulers_extra.py`, `tests/test_D4_extra.py`, short note in `docs/findings.md`.
+- **Output:** `a20/schedulers_extra.py`, `tests/test_PM4_extra.py`, short note in `docs/findings.md`.
 - **Acceptance check:** `MXX` under `(1,4)` has distance 0 (already failing, as Guide 2 says); two tasks both at distance 1 are resolved by a documented tie-break rule.
 - **Caveat:** Moyano's exact priority rule is not in the guides, only the idea. Read the paper before implementing the job-class scheduler, and mark anything you had to guess.
 
 ### E1 — Experiment harness
-- **Depends on:** D2, C5.
+- **Depends on:** PM2, C5.
 - **Do:** in `a20/experiments.py`, a runner that reads a JSON config (`seeds`, number of tasks, `U` range, period range, contract pairs, overload parameters, execution model) and runs all policies on the **same** scenarios, writing `results/<name>.csv` plus a copy of the config as `results/<name>.config.json`.
 - **Output:** `a20/experiments.py`, `tests/test_E1_harness.py`, `configs/smoke.json`.
 - **Acceptance check:** running the smoke config twice gives **byte-identical** CSV files; the config is saved next to every CSV; each row has the columns `scenario_id, policy, delay_d, wait_for_idle, hidden_violations, skipped_reason, mode, opt_assumption_held`.
@@ -370,7 +371,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Acceptance check:** the summary states the share as a number with the scenario count (and the optimistic-assumption share), says plainly whether H1 is **supported, not supported or inconclusive**, and lists any scenario where the oracle was outside `[d_opt, d_rob]` (that would be a bug or a finding; investigate before reporting).
 
 ### E3 — Mechanism vs baselines
-- **Depends on:** E1, D3.
+- **Depends on:** E1, PM3.
 - **Do:** compare `reset_history`, `wait_k`, `formula_opt` (unguarded), `formula_rob`, `oracle` and the mechanism (both modes, reporting `mode`) on: hidden violations, request-to-commit delay, unnecessary delay vs oracle, extra misses caused in other tasks, per-job overhead.
 - **Output:** `results/mech.csv`, `results/mech.config.json`, `results/mech_summary.md`.
 - **Acceptance check:** the summary has one table with all five metrics for all policies, a split of the mechanism's results by mode (`robust` vs `optimistic-guaranteed`), the share of `formula_opt` commits whose optimistic assumption failed, and includes the cases where the mechanism does **not** help (for example when the guard refuses). It must not claim a guarantee beyond the one written in `docs/mechanism.md`.
