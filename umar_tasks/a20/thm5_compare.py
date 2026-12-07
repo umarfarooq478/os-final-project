@@ -1,6 +1,6 @@
 """Compare the forever check (F3) with (a) Person 1's finite-window procedure run on her simulator and
 (b) the steady_ok flag of the E3 scenarios. Writes results/thm5_compare.txt."""
-import random, sys
+import os, random, sys
 from functools import reduce
 from math import gcd
 from .contract import Contract
@@ -126,7 +126,7 @@ def main(n_sets=600, scen=3000):
         lines.append("In every difference the real run's future is short (it ends at the simulation horizon), so steady_ok is only a finite-horizon proxy; the forever check looks at the infinite run.")
     txt = "\n".join(lines)
     print(txt)
-    open("results/thm5_compare.txt", "w").write(txt + "\n")
+    open(os.path.join("../Results" if os.path.isdir("../Results") else "results", "thm5_compare.txt"), "w").write(txt + "\n")
 
 
 if __name__ == "__main__":
