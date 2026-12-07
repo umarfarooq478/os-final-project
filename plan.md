@@ -1,4 +1,6 @@
-# A20 — Umar Farooq (Person 2) work plan
+# A20 — Umar Farooq (Person 2) work plan (final, 2026-12-07)
+
+**Plan status:** final. Decision D1 is made: **test both the robust and the optimistic assumption** (see section 3b).
 
 **Project A20:** when a weakly-hard task is switched to a *stricter* contract, when is the switch safe given the misses that already happened, and can a history-aware scheduler shorten the wait?
 **Your part (Person 2):** history representation, preparation mechanism, simulator, experiments.
@@ -46,7 +48,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | A2 | Repo skeleton + conventions | — | 1 h | [ ] |
 | A3 | Reproduce Fakhiha's checks | A2 | 0.5 h | [x] done by Claude 2026-12-07 |
 | B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [ ] |
-| B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2, (A1: D1) | 3 h | [ ] |
+| B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [ ] |
 | B3 | History-representation comparison table | B2 | 3 h | [ ] |
 | C1 | Task model + random task-set generator | A2, (A1: D3) | 2 h | [ ] |
 | C2 | Fixed-priority preemptive engine (job-continue) | C1, A3 | 4 h | [ ] |
@@ -54,13 +56,13 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | C4 | Window checker + scenario builder (with overrides) | B2, C3 | 3 h | [ ] |
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [ ] |
 | C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [ ] |
-| D1 | Preparation-mechanism design note | C6, B3, (A1: D1, D5, D6) | 3 h | [ ] |
+| D1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
 | D2 | Implement the preparation mechanism | D1, C2 | 5 h | [ ] |
 | D3 | Admission-guard test | D2 | 2 h | [ ] |
 | D4 | *(stretch)* DBP and job-class schedulers | C2, B2 | 4 h | [ ] |
 | E1 | Experiment harness | D2, C5 | 3 h | [ ] |
 | E2 | Experiment H1 (are the bounds far apart?) | E1 | 2 h | [ ] |
-| E3 | Experiment: mechanism vs baselines | E1, D3 | 3 h | [ ] |
+| E3 | Experiment: mechanism vs baselines | E1, D3 | 4 h | [ ] |
 | E4 | Experiment: execution times below WCET / overruns | E1, (A1: D3) | 3 h | [ ] |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [ ] |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [ ] |
@@ -126,7 +128,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 
 | # | Question | Ask whom | Default if no answer | Answer / date |
 |---|----------|----------|----------------------|---------------|
-| D1 | Future-service assumption: **optimistic**, **robust**, or a middle option? | Yumna (owns the research question), Fakhiha | Report both `d_opt` and `d_rob`; the mechanism targets the optimistic condition and *checks* whether the first `k′−1` new jobs actually meet | |
+| D1 | Future-service assumption: **optimistic**, **robust**, or a middle option? | Yumna (owns the research question), Fakhiha | — | **DECIDED 2026-12-07: test both.** Tell Yumna and Fakhiha (Yumna's open list still has this item) |
 | D2 | Does the simulator enforce A5 (commit only at an idle instant, `s` = next release of the task)? How is the wait for an idle instant reported? | Fakhiha | Yes, enforce; report `wait_for_idle` separately from `d` | |
 | D3 | Execution-time model: exact WCET for validation runs and random-below-WCET plus occasional overruns for robustness runs. What overrun size and probability? | Fakhiha (her proofs assume exact WCET) | Exact WCET for B/C/D validation; E4 uses uniform in `[ceil(0.5·C), C]` and with probability 0.05 an overrun to `C + ceil(0.5·C)`. State these in the write-up | |
 | D4 | Contract pairs: only strictly tighter requests. What to do with looser or incomparable ones? | Fakhiha, Yumna | Skip them and count how many were skipped (Fakhiha's sheet: "out of scope for now") | |
@@ -138,15 +140,39 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 
 ---
 
+## 3b. D1 decided: test both robust and optimistic
+
+**Is it a good approach? Yes.** The two are the two ends of one range: `d_opt ≤ d_rob`, and any assumption in between lands between the two delays (Corollary 3). **Robust** is the guaranteed baseline (needs no scheduler help). **Optimistic** is the necessary lower bound (no policy can commit earlier). The gap between them is exactly what a history-aware mechanism can close, so reporting both also gives your mechanism something to be measured against.
+
+**Traps to avoid:**
+1. **Optimistic is conditional.** `d_opt` is safe only if the first `k′−1` new jobs actually meet. Never report it as "the safe delay". Always report next to it whether that assumption held (`opt_assumption_held`) and the hidden-violation count.
+2. **Keep the two results separate** in every table and figure (two columns, never one merged number).
+3. **The mechanism is what links them.** Its commit rule uses both (task D1).
+4. **Optimistic is weaker under variable execution times,** so E4 must test whether it still holds.
+
+**Where "test both" shows up in the tasks:**
+
+| Task | What it now requires |
+|---|---|
+| B2 | Both checks and both delays, brute-force verified (already planned) |
+| C5 | `formula_opt` (unguarded, records `opt_assumption_held`) and `formula_rob` as separate policies |
+| D1 | Hybrid commit rule: commit at once if robust holds; else commit if optimistic holds **and** the guarantee test says the first `k′−1` new jobs will meet |
+| D2 | Records the `mode` used at each commit and checks the optimistic guarantee |
+| E1 | CSV columns `mode` and `opt_assumption_held` |
+| E2 | How often the optimistic assumption holds by itself under plain fixed priority |
+| E3 | Results split by mode; unguarded `formula_opt` shown as a policy |
+| E4 | How often the optimistic guarantee fails when execution times vary |
+| F2 | Robust and optimistic presented as two separate results |
+
 ## 4. Tasks
 
 ### A1 — Agreement round
 - **Depends on:** nothing.
 - **Inputs:** section 3 of this file; Yumna's open list (she is waiting on D1 and on your simulator results); Fakhiha's limits list.
-- **Do:** send one message to Fakhiha and Yumna listing D1–D9 with the defaults. Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
+- **Do:** send one message to Fakhiha and Yumna: (1) D1 is decided, test both (they need to know: Yumna's open list still asks for it, and the research question should mention both); (2) D2–D9 with their defaults. Fakhiha's `a20_person1_checks` folder is already in the repo (`reference/person1_checks/`), so no need to ask for it. Ask only for permission to copy function bodies from her scripts into tests (D9).
 - **Output:** section 3 filled in, copied to `decisions.md`. Nothing else; her scripts are already in `reference/person1_checks/`.
 - **Acceptance check:** every D1–D9 row has an answer *or* an explicit "default accepted" with a date. If someone has not replied, write "no reply, default used".
-- **🗣️ Discuss first:** this task *is* the discussion. D1 and D3 matter most because B2, C3 and D1 depend on them.
+- **🗣️ Discuss first:** this task *is* the discussion. D3 matters most now, because C3 and E4 depend on it. D5 and D6 matter next (task D1).
 - **If blocked:** continue with the defaults and mark outputs "uses default Dn". Do not wait.
 
 ### A2 — Repo skeleton
@@ -178,7 +204,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **🗣️ Discuss first:** nothing new (D9 is answered; only the copy permission remains).
 
 ### B2 — History, safety checks, `d_opt` and `d_rob`
-- **Depends on:** A2. Uses D1 only to decide which of the two checks is the "default" for later tasks.
+- **Depends on:** A2. Both checks are required (D1: test both).
 - **Inputs:** section 2 formulas and test vectors.
 - **Do:** in `a20/history.py` implement
   - `History` backed by an integer bitmask (bit 1 = miss) with `push(outcome)`, `misses_last(r)` (popcount over the needed suffix), `trailing_met()` (= `ρ`), `as_string()`, `from_string(s)`. Keep at most `max(k, k′) − 1` bits (or all bits if you prefer; state your choice).
@@ -262,7 +288,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Do:** in `a20/policies.py` each policy takes a scenario and returns `commit_job_index` (the `s`), `delay_d` (extra met jobs run before commit) and `wait_for_idle` (ticks, reported separately if D2 says so):
   - `reset_history`: commit immediately and judge windows as if history were empty (the **unsafe** baseline). Report **hidden violations**: windows ending ≥ `s` that break `(a′, k′)` when the *true* history is used.
   - `wait_k`: commit after `k′` further jobs (naive).
-  - `formula_opt` and `formula_rob`: commit after `d_opt` / `d_rob` extra jobs.
+  - `formula_opt` and `formula_rob`: commit after `d_opt` / `d_rob` extra jobs. `formula_opt` is **unguarded**: nothing makes the first `k′−1` new jobs meet, so it can produce hidden violations. Record `opt_assumption_held` (did the first `k′−1` new jobs after the commit all meet?) and count the violations. `formula_rob` needs no help.
   - `oracle`: with exact WCETs the future outcome stream is one known sequence. For each candidate idle-instant commit point in increasing order, check **all** windows ending ≥ `s` (true history + real future, long horizon) and return the first that satisfies the new contract. This is the exact earliest safe switch (Fakhiha's "Remark (exact earliest switch)").
   - Skip and count requests where `stricter_than(new, old)` is false (D4).
 - **Output:** `a20/policies.py`, `tests/test_C5_policies.py`.
@@ -279,18 +305,18 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Use:** this is your Dec 9 deliverable and the input to F1. Send the file to Yumna and Fakhiha.
 
 ### D1 — Preparation-mechanism design note
-- **Depends on:** C6, B3. Uses D1, D5, D6.
+- **Depends on:** C6, B3. Uses D5, D6. (D1 is decided: both assumptions.)
 - **Inputs:** Guide 2 §3.2 (5-step sketch), B3 table, decisions D1, D5, D6.
 - **Do:** write `docs/mechanism.md` (about one page) with:
   1. **Trigger:** a request to switch to `(a′, k′)` arrives for task `i`.
-  2. **Safe test:** use the B2 check chosen under D1. Safe means commit now.
+  2. **Commit rule (uses both assumptions):** at each job of task `i`: if the **robust** condition holds, commit (mode `robust`; guaranteed, needs no help). Else if the **optimistic** condition holds **and the guarantee test says the first `k′−1` new jobs will meet** (the boost plus the D6 admission look-ahead), commit (mode `optimistic-guaranteed`). Else keep preparing. The optimistic-guaranteed mode is the "in-between" point of Corollary 3. Log the `mode` of every commit.
   3. **Preparing:** otherwise put task `i`'s next jobs in a *preparing* priority class ranked by `urgency` (D5).
   4. **Guard:** never boost task `i` if that would break another task's **current** contract (admission check from D6).
   5. **Record:** request time and commit time. The difference is the delay to minimise.
   Also state: which assumptions (A1–A5) it needs, what it **guarantees** (and under which assumption it guarantees it), and what it does *not* guarantee. A preparation mechanism cannot promise `d < d_opt` (that is impossible), only to reach commit sooner than `d_rob` when the guard passes.
 - **Output:** `docs/mechanism.md`.
-- **Acceptance check:** the note contains pseudocode for steps 1–5, a worked run on `MXX` showing which jobs get boosted, a stated guarantee in one sentence with its assumptions, and the decisions D1, D5, D6 answers it relies on. Fakhiha and Yumna have each confirmed the guarantee sentence is consistent with the theory (write their reply and date at the bottom).
-- **🗣️ Discuss first:** D1, D5, D6. Ask Fakhiha: is "the first `k′−1` new jobs meet" something the mechanism can *prove*, or only *aim for*? The answer decides what you may claim.
+- **Acceptance check:** the note contains pseudocode for steps 1–5, a worked run on `MXX` showing which jobs get boosted, a stated guarantee in one sentence with its assumptions, a guarantee stated **per mode** (`robust` and `optimistic-guaranteed`), and the answers to D5 and D6 it relies on. Fakhiha and Yumna have each confirmed the guarantee sentence is consistent with the theory (write their reply and date at the bottom).
+- **🗣️ Discuss first:** D5, D6. Ask Fakhiha: is "the first `k′−1` new jobs meet" something the mechanism can *prove*, or only *aim for*? The answer decides what you may claim.
 
 ### D2 — Implement the preparation mechanism
 - **Depends on:** D1, C2.
@@ -300,7 +326,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
   - Logging of `t_request`, `t_commit`, idle wait, jobs boosted, and any job of **another** task that missed because of boosting.
   - Per-job overhead measure: count of operations per scheduling decision (report as a number, not nanoseconds).
 - **Output:** `a20/mechanism.py`, `tests/test_D2_mechanism.py`.
-- **Acceptance check:** on 200 random scenarios, (1) mechanism delay `≥ d_opt` always; (2) when the mechanism commits, no window ending ≥ `s` of the target task violates `(a′, k′)` among the crossing windows **or** the run reports it as a finding (never silently pass); (3) a log line is produced for every boost; (4) on the C6 example with a suitable task set the mechanism commits with delay in `[d_opt, d_rob]`. Print the share of scenarios where mechanism delay `< d_rob`.
+- **Acceptance check:** on 200 random scenarios, (1) mechanism delay `≥ d_opt` always; (2) when the mechanism commits, no window ending ≥ `s` of the target task violates `(a′, k′)` among the crossing windows **or** the run reports it as a finding (never silently pass); (3) a log line is produced for every boost; (4) on the C6 example with a suitable task set the mechanism commits with delay in `[d_opt, d_rob]`; (5) in `optimistic-guaranteed` mode with exact WCET, the first `k′−1` new jobs of the target task all meet in every scenario (any exception is a finding to report, not a test to loosen). Print the share of scenarios where mechanism delay `< d_rob`.
 
 ### D3 — Admission-guard test
 - **Depends on:** D2.
@@ -319,26 +345,26 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Depends on:** D2, C5.
 - **Do:** in `a20/experiments.py`, a runner that reads a JSON config (`seeds`, number of tasks, `U` range, period range, contract pairs, overload parameters, execution model) and runs all policies on the **same** scenarios, writing `results/<name>.csv` plus a copy of the config as `results/<name>.config.json`.
 - **Output:** `a20/experiments.py`, `tests/test_E1_harness.py`, `configs/smoke.json`.
-- **Acceptance check:** running the smoke config twice gives **byte-identical** CSV files; the config is saved next to every CSV; each row has the columns `scenario_id, policy, delay_d, wait_for_idle, hidden_violations, skipped_reason`.
+- **Acceptance check:** running the smoke config twice gives **byte-identical** CSV files; the config is saved next to every CSV; each row has the columns `scenario_id, policy, delay_d, wait_for_idle, hidden_violations, skipped_reason, mode, opt_assumption_held`.
 
 ### E2 — Experiment H1
 - **Depends on:** E1.
 - **Hypothesis H1 (from the research template):** `d_rob` is longer than the exact (oracle) delay on a measurable share of task sets, so the gap between the bounds is worth closing.
-- **Do:** run the exact-WCET experiment over at least 1,000 scenarios across several contract pairs. Report share with `d_rob > oracle`, mean and maximum gap, and the same for `d_opt` vs oracle. **Important caveat from Fakhiha's Remark:** under A1–A5 the future is one known sequence, so the exact earliest switch can be computed offline; the two bounds matter when the future is *not* known exactly (execution times below WCET, unknown offsets) or when the scheduler reacts to history. So state clearly that in exact-WCET mode you compare the bounds with a value an online system would not have, and repeat the share with variable execution times (E4) before concluding anything about H1.
+- **Do:** run the exact-WCET experiment over at least 1,000 scenarios across several contract pairs. Report share with `d_rob > oracle`, mean and maximum gap, and the same for `d_opt` vs oracle. **Important caveat from Fakhiha's Remark:** under A1–A5 the future is one known sequence, so the exact earliest switch can be computed offline; the two bounds matter when the future is *not* known exactly (execution times below WCET, unknown offsets) or when the scheduler reacts to history. So state clearly that in exact-WCET mode you compare the bounds with a value an online system would not have, and repeat the share with variable execution times (E4) before concluding anything about H1. Also report, for plain fixed priority (no mechanism), **how often the optimistic assumption holds by itself**: the share of scenarios where the first `k′−1` new jobs all meet after a commit at `d_opt`. This number tells you whether the optimistic bound is reachable without help.
 - **Output:** `results/h1.csv`, `results/h1.config.json`, `results/h1_summary.md`.
-- **Acceptance check:** the summary states the share as a number with the scenario count, says plainly whether H1 is **supported, not supported or inconclusive**, and lists any scenario where the oracle was outside `[d_opt, d_rob]` (that would be a bug or a finding; investigate before reporting).
+- **Acceptance check:** the summary states the share as a number with the scenario count (and the optimistic-assumption share), says plainly whether H1 is **supported, not supported or inconclusive**, and lists any scenario where the oracle was outside `[d_opt, d_rob]` (that would be a bug or a finding; investigate before reporting).
 
 ### E3 — Mechanism vs baselines
 - **Depends on:** E1, D3.
-- **Do:** compare `reset_history`, `wait_k`, `formula_rob`, `oracle` and the mechanism on: hidden violations, request-to-commit delay, unnecessary delay vs oracle, extra misses caused in other tasks, per-job overhead.
+- **Do:** compare `reset_history`, `wait_k`, `formula_opt` (unguarded), `formula_rob`, `oracle` and the mechanism (both modes, reporting `mode`) on: hidden violations, request-to-commit delay, unnecessary delay vs oracle, extra misses caused in other tasks, per-job overhead.
 - **Output:** `results/mech.csv`, `results/mech.config.json`, `results/mech_summary.md`.
-- **Acceptance check:** the summary has one table with all five metrics for all policies and includes the cases where the mechanism does **not** help (for example when the guard refuses). It must not claim a guarantee beyond the one written in `docs/mechanism.md`.
+- **Acceptance check:** the summary has one table with all five metrics for all policies, a split of the mechanism's results by mode (`robust` vs `optimistic-guaranteed`), the share of `formula_opt` commits whose optimistic assumption failed, and includes the cases where the mechanism does **not** help (for example when the guard refuses). It must not claim a guarantee beyond the one written in `docs/mechanism.md`.
 
 ### E4 — Execution times below WCET and overruns
 - **Depends on:** E1. Uses D3.
 - **Do:** repeat E3 with `RandomBelowWCET` and with overruns. This probes the open issue Fakhiha did not prove (smaller execution times may add misses under job-continue) and Goossens's "what breaks if execution times vary below WCET".
 - **Output:** `results/exec_var.csv`, `results/exec_var.config.json`, `results/exec_var_summary.md`.
-- **Acceptance check:** the summary reports (1) how often the exact-WCET predictions (oracle, `d_rob` safety) still hold, (2) any scenario where a smaller execution time **adds** a miss compared with the same scenario at exact WCET (save the scenario so it can be replayed), (3) which Fakhiha assumption each failure breaks. "None found" is acceptable only with the scenario count stated.
+- **Acceptance check:** the summary reports (1) how often the exact-WCET predictions (oracle, `d_rob` safety, the mechanism's optimistic-mode guarantee) still hold, (2) any scenario where a smaller execution time **adds** a miss compared with the same scenario at exact WCET (save the scenario so it can be replayed), (3) which Fakhiha assumption each failure breaks. "None found" is acceptable only with the scenario count stated.
 
 ### E5 — Plots and tables
 - **Depends on:** E2, E3, E4. Uses D8.
@@ -356,7 +382,7 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 - **Depends on:** E5, F1.
 - **Do:** Yumna assembles Sections 6–8 after your results, and she still needs your AI-use note. Provide:
   1. **Section 6 (methodology):** workloads, parameters, baselines and why, repetition counts, software environment, exact config files.
-  2. **Data for Sections 7 and 8:** the tables, figures, and an honest list of inconclusive or contradictory results.
+  2. **Data for Sections 7 and 8:** the tables, figures, and an honest list of inconclusive or contradictory results. Present the **robust** results (guaranteed, no help needed) and the **optimistic** results (necessary lower bound, reachable only with the mechanism) as two separate results, never merged.
   3. **Section 9 contribution line** for you (Umar Farooq, Person 2) and the **AI-assistance note**: what the AI did, what was checked, what was not (follow the format Fakhiha used on page 8–9 of her Research template).
   4. **Slide input** for the group presentation.
 - **Output:** `docs/person2_section6.md`, `docs/person2_results_for_sections_7_8.md`, `docs/person2_section9_note.md`.
@@ -377,4 +403,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | Date | Task | Note |
 |------|------|------|
 | 2026-12-07 | A3 | Claude re-ran all five of Fakhiha's scripts; outputs identical to her saved results (`results/person1_repro/`) |
+| 2026-12-07 | D1 | Decided: test both robust and optimistic (reported by Umar; Yumna and Fakhiha still to be told) |
 | | | |
