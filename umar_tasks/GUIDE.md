@@ -156,3 +156,13 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - Result: on 600 random sets (offsets, 2-4 tasks, U <= 1) the check agreed with an 80-hyperperiod brute force and with Person 1's procedure run on her simulator in 600/600 sets (1,038 task contracts satisfied, 264 violated, 0 disagreements). Outcomes repeated with the predicted period in every case.
 - On 135 E3-style scenarios the verdict for the target's new contract equals a 60-hyperperiod brute force in 135/135. It differs from the old `steady_ok` flag in 6: the flag looks only at the finite future of the real run, which is very short in those scenarios (1 to 10 jobs). So `steady_ok` is a finite-horizon proxy; the new check is the exact version. The H1/E3 numbers that use `steady_ok` were not recomputed.
 - Not done: applying it inside the mechanism as a commit test, and certifying the other tasks' contracts after a commit.
+
+## F4. Lemmas 2-4 tested directly (2026-12-07)
+- Written: `a20/lemma_checks.py`, `tests/test_F4_lemmas.py` (`results/F4_test_output.txt`), output `results/lemma_checks.txt`.
+- Lemma 3: 800 random sets (112 with U = 1), pending work never above the sum of WCETs (0 violations; the bound is reached exactly). Lemma 2: 684 runs with an injected transient, from the first theory idle instant after it the run equals a fresh start with the residual offsets, finish times identical (0 mismatches). Lemma 4: 1,200 cases with U < 1, an idle instant occurs within (W(X)+sum C)/(1-U) of the end of the overload, for the theory instant and for Person 1's stricter idle tick (0 violations; worst actual/bound 0.96 and 0.97).
+- These are tests, not proofs.
+
+## F5. The 247 no-commit scenarios and the 414 anomalous jobs (2026-12-07)
+- Written: `a20/f5_analysis.py`; outputs `results/f5_no_commit_split.md`, `results/f5_anomaly_breakdown.md`.
+- No-commit (247 of 1658, E3): condition never held in the stream 23 (the plain future itself breaks the new contract); condition held but no commit 224 (oracle found a commit in 58, none in 166). By the exact forever check, the plain-FP steady state from the request breaks the new contract in 163 of the 247 (72 of them waited for an idle instant at least once) and satisfies it in 84.
+- Anomalous jobs (E4a mechanism, 414 jobs in 108 scenarios): 374 are target jobs after the commit, 1 target job before it, 39 jobs of other tasks. 198 lie near a window that breaks that task's contract at reduced times, 216 do not. The reduced run has more contract-violating windows than the exact run in 40 scenarios, fewer in 43, equal in 25.

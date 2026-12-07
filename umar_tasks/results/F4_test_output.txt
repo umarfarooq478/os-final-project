@@ -1,0 +1,8 @@
+test_lemma2 (tests.test_F4_lemmas.Lemmas.test_lemma2) ... ok
+test_lemma3 (tests.test_F4_lemmas.Lemmas.test_lemma3) ... ok
+test_lemma4 (tests.test_F4_lemmas.Lemmas.test_lemma4) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.505s
+
+OK
