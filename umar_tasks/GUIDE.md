@@ -1,0 +1,34 @@
+# GUIDE: what was done for Umar (running log)
+
+This file is updated after every task. For each task: inputs read, what was built, how to
+re-run the check, the result, and anything that needs a decision. Work is done by Claude
+on Umar's behalf; Umar should read each section before using the output in the report.
+
+Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
+
+---
+
+## A1 -- Agreement round  (status: message sent, replies pending)
+- Umar texted Fakhiha and Yumna on 2026-12-07. D1 (test both) and D3 (exact WCET + below-WCET experiment) are decided; D2 and D4-D9 run on defaults until they answer.
+- Nothing to run. When replies arrive, update `decisions.md` and tick A1 in `../plan.md`.
+
+## A2 -- Repo skeleton
+- Inputs read: plan section "Conventions" and task A2.
+- Deviation from the plan, as Umar asked: all code lives in `umar_tasks/` (plan said repo root).
+- Built: `a20/` package, `tests/` (with `__init__.py`), `results/`, `docs/`, `decisions.md`, `README.md`, this guide.
+- Check: `python3 -m unittest discover -s tests -v` passes and `python3 -c "import a20"` works from `umar_tasks/`.
+
+## B1 -- Contract and stricter_than()  (DONE)
+- Inputs read: plan task B1 and section 2 ("Stricter test vectors"); Fakhiha's `thm5_theorem5_check.py` and the Definitions Sheet Sections 1-2.
+- Built: `a20/contract.py` (`Contract`, `satisfies`, `window_miss_counts`, `stricter_than` = Bernat Thm 5 formula, `min_met_in_window` = our own dynamic programme, `stricter_than_bruteforce`, `stricter_than_bruteforce_full`); `tests/test_B1_contract.py`; `tests/reference_person1.py` (verbatim copy of her `min_ones` and `formula`, attribution inside; copying is under the default of decision D9).
+- Check: `python3 -m unittest tests.test_B1_contract -v` (saved output: `results/B1_test_output.txt`).
+- Result: all plan test vectors correct, including reflexive and `(1,3)` / `(2,7)` incomparable in both directions. (a) formula vs `min_met_in_window` over m<=8, q<=14: **5,236 cases, 0 mismatches** (same count as hers); our `min_met_in_window` equals her `min_ones` everywhere. (b) formula vs our word brute force over new.k<=6, old.k<=10: 1,155 pairs, 0 mismatches. (c) the reduction used in (b) vs enumerating all sequences of length old.k+2*new.k for k<=4: 100 pairs, 0 mismatches.
+- Note: one test of mine failed first because I mis-derived by hand the window counts of `MXMMXMMM` (correct: 1,2,1,1,1). The code was right; the expected value in the test was fixed.
+- Limits: check (b) rests on our own reduction argument (stated in the docstring) and (c) is finite-length evidence, not a proof. The "padding with met jobs" convention is the one Fakhiha's script uses; we did not read Bernat's thesis.
+
+## B2 -- History, safety checks, d_opt / d_rob  (DONE)
+- Inputs read: plan task B2, Definitions Sheet Sections 3-6, Fakhiha's `safety_closed_forms_check.py`.
+- Built: `a20/history.py` (`History` bitmask with `misses_last`, `trailing_met`, optional `maxlen`; closed forms `safe_optimistic`, `safe_robust`, `safe_under_mu` (Theorem 1), `d_opt`, `d_rob`; brute force `crossing_ok`, `safe_bruteforce`, `d_bruteforce`); `tests/test_B2_history.py`. Both assumptions are implemented (decision D1: test both).
+- Re-run: `python3 -m unittest tests.test_B2_history -v` (output in `results/B2_test_output.txt`).
+- Results: running example MXX, (2,4)->(1,4): d_opt=2, d_rob=3, closed forms equal brute force. Exhaustive check (k'=2..6, every a', history lengths k'-1..k'+2): **4,800 cases, 0 mismatches** (safety, d_opt, d_rob, d_opt<=d_rob, robust => optimistic, safe iff delay 0). Theorem 1 vs brute force over 3,000 random future sets: 0 mismatches. Old-contract-filtered run (histories that satisfy some old (a,k), k=2..6): 32,558 triples, 0 mismatches.
+- Open point: the plan expected 18,836 for the filtered run (from Fakhiha's ranges). My count is 32,558 because I enumerate every old contract (k=2..6) a history satisfies, not her exact ranges, so the numbers are not comparable. Both show 0 mismatches. I did not try to reproduce her exact count.

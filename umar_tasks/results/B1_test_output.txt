@@ -1,0 +1,23 @@
+test_bad_outcome_characters (tests.test_B1_contract.ContractBasics.test_bad_outcome_characters) ... ok
+test_satisfies (tests.test_B1_contract.ContractBasics.test_satisfies) ... ok
+test_short_sequence_is_undefined (tests.test_B1_contract.ContractBasics.test_short_sequence_is_undefined) ... ok
+test_validation (tests.test_B1_contract.ContractBasics.test_validation) ... ok
+test_formula_vs_min_met_in_window_and_reference (tests.test_B1_contract.FormulaChecks.test_formula_vs_min_met_in_window_and_reference)
+(a) formula vs min_met_in_window over m<=8, q<=14; expect 5,236 cases, 0 mismatches. ... 
+[B1 check a] formula vs min_met_in_window: cases=5236 mismatches=0; min_met_in_window vs Fakhiha's min_ones mismatches=0
+ok
+test_formula_vs_word_bruteforce (tests.test_B1_contract.FormulaChecks.test_formula_vs_word_bruteforce)
+(b) formula vs our own brute force, new.k <= 6, old.k <= 10: expect 0 mismatches. ... 
+[B1 check b] formula vs word brute force: cases=1155 mismatches=0
+ok
+test_reduction_vs_full_enumeration (tests.test_B1_contract.FormulaChecks.test_reduction_vs_full_enumeration)
+(c) tests the reduction used by stricter_than_bruteforce against enumeration of ALL ... 
+[B1 check c] reduction vs full enumeration: cases=100 mismatches=0
+ok
+test_reflexive_for_all_contracts (tests.test_B1_contract.StricterVectors.test_reflexive_for_all_contracts) ... ok
+test_vectors (tests.test_B1_contract.StricterVectors.test_vectors) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.813s
+
+OK

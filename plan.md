@@ -46,11 +46,11 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | ID | Task | Depends on | Est. | Done |
 |----|------|-----------|------|------|
 | A1 | Agreement round (messages to Fakhiha & Yumna) | — | 1 h | [ ] |
-| A2 | Repo skeleton + conventions | — | 1 h | [ ] |
+| A2 | Repo skeleton + conventions | — | 1 h | [x] done 2026-12-07 |
 | A3 | Reproduce Fakhiha's checks | A2 | 0.5 h | [x] done by Claude 2026-12-07 |
 | A4 | Verify the claim "smaller execution times add no misses" (literature + proof, with Fakhiha) | A2 | 2 h | [ ] citation checked only |
-| B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [ ] |
-| B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [ ] |
+| B1 | `Contract` + `stricter_than()` | A2, A3 | 2 h | [x] done 2026-12-07 |
+| B2 | History bitmask + safety checks + `d_opt` / `d_rob` | A2 | 3 h | [x] done 2026-12-07 |
 | B3 | History-representation comparison table | B2 | 3 h | [ ] |
 | C1 | Task model + random task-set generator | A2 | 2 h | [ ] |
 | C2 | Fixed-priority preemptive engine (job-continue) | C1, A3 | 4 h | [ ] |
@@ -428,4 +428,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | D1 | Decided: test both robust and optimistic (reported by Umar; Yumna and Fakhiha still to be told) |
 | 2026-12-07 | D3 | Decided (Fakhiha's position via Umar): exact WCET in main results; below-WCET experiment E4a; overrun stress test E4b optional. Paper wording rule in E4 |
 | 2026-12-07 | A4 | Citation for Baruah & Burns, RTSS 2006, pp. 159–168 confirmed by web search (title, venue, pages). Paper not opened, theorem not read, claim not yet verified |
+| 2026-12-07 | A2, B1, B2 | Done. Code lives in `umar_tasks/` (not repo-root `a20/`, `tests/`); details in `umar_tasks/GUIDE.md` |
 | | | |

@@ -1,0 +1,20 @@
+test_exhaustive (tests.test_B2_history.ExhaustiveVsBruteForce.test_exhaustive) ... 
+[B2 exhaustive] k=2..6, all a, history lengths k-1..k+2: cases=4800 mismatches=0
+ok
+test_filtered_by_old_contract (tests.test_B2_history.ExhaustiveVsBruteForce.test_filtered_by_old_contract)
+Histories that satisfy some old contract (a,k), k>=k'-1 outcomes checked. ... [B2 old-contract-filtered] (history, old contract, new contract) triples: cases=32558 mismatches=0
+ok
+test_errors (tests.test_B2_history.HistoryBasics.test_errors) ... ok
+test_maxlen (tests.test_B2_history.HistoryBasics.test_maxlen) ... ok
+test_random_vs_string (tests.test_B2_history.HistoryBasics.test_random_vs_string) ... ok
+test_vectors (tests.test_B2_history.HistoryBasics.test_vectors) ... ok
+test_a_zero (tests.test_B2_history.RunningExample.test_a_zero) ... ok
+test_example (tests.test_B2_history.RunningExample.test_example) ... ok
+test_random_futures (tests.test_B2_history.Theorem1.test_random_futures)
+safe_under_mu with mu(t) = max misses in first t+1 of a given allowed-future set ... [B2 theorem 1] random future sets: cases=3000 mismatches=0
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.935s
+
+OK
