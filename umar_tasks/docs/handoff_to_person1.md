@@ -20,7 +20,7 @@ From: Umar Farooq (Person 2), 2026-12-07. All paths are relative to `umar_tasks/
 | Lemma 2 (fresh start) | **Not tested** by me | – (your 471 runs only) |
 | Lemma 3 (bounded backlog) | **Not tested** | – |
 | Theorem 4 and Theorem 5, Corollary 4 ("forever" test) | **Not tested, not implemented** | – |
-| Lemma 4 (idle instant exists when U < 1) | **Not tested.** Observation only: in my random scenarios about 27% of candidate scenarios had no idle switch point after the overload (rejection reason `no_idle_switch`, 11,006 of 40,000 seeds in H1), which is consistent with high utilisation making idle instants rare | `results/h1_summary.md` |
+| Lemma 4 (idle instant exists when U < 1) | **Not tested.** Observation only: in my random scenarios 11,006 of the 40,000 seeds in H1 (27.5%) had no idle switch point after the overload (rejection reason `no_idle_switch`), which is consistent with high utilisation making idle instants rare | `results/h1_summary.md` |
 | Remark (exact earliest switch) | **Implemented as the oracle** and run on 713 scenarios; it is computed by window checking on the known future, independent of the closed forms | `a20/policies.py`, `results/h1_summary.md` |
 | Your simulator (`simulate`) as a model of A1–A5 | **Re-confirmed**: my engine gives identical outcomes, pending work and idle ticks on 600 runs (300 sets of your distribution, with and without overload) | `tests/test_C2_engine.py`, `results/C2_test_output.txt` |
 
