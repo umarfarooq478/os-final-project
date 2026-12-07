@@ -1,0 +1,23 @@
+test_smoke_identical_and_columns (tests.test_E1_harness.E1.test_smoke_identical_and_columns) ... /home/user/os-final-project/umar_tasks/tests/test_E1_harness.py:15: ResourceWarning: unclosed file <_io.TextIOWrapper name='/home/user/os-final-project/umar_tasks/configs/smoke.json' mode='r' encoding='utf-8'>
+  cfg = json.load(open(os.path.join(HERE, "configs", "smoke.json")))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/os-final-project/umar_tasks/tests/test_E1_harness.py:19: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmpsjryxl1m/smoke.csv'>
+  b1, b2 = open(p1, "rb").read(), open(p2, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/os-final-project/umar_tasks/tests/test_E1_harness.py:19: ResourceWarning: unclosed file <_io.BufferedReader name='/tmp/tmppvks92vx/smoke.csv'>
+  b1, b2 = open(p1, "rb").read(), open(p2, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/os-final-project/umar_tasks/tests/test_E1_harness.py:22: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpsjryxl1m/smoke.config.json' mode='r' encoding='utf-8'>
+  self.assertEqual(json.load(open(os.path.join(d1, "smoke.config.json"))), cfg)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/user/os-final-project/umar_tasks/tests/test_E1_harness.py:23: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmpsjryxl1m/smoke.csv' mode='r' encoding='utf-8'>
+  rows = list(csv.DictReader(open(p1)))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+
+[E1 smoke] rows 65, scenarios kept 5 of 40, sha256 8b14d616d800 (identical on rerun)
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.217s
+
+OK

@@ -1,0 +1,51 @@
+{
+  "contract_pairs": [
+    [
+      [
+        2,
+        6
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    [
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    [
+      [
+        3,
+        8
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      [
+        2,
+        5
+      ],
+      [
+        1,
+        3
+      ]
+    ]
+  ],
+  "exec_model": "exact",
+  "generator": "person1",
+  "include_mechanism": true,
+  "name": "smoke",
+  "seed_count": 40,
+  "seed_start": 1,
+  "target_index": 1
+}

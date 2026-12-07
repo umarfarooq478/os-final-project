@@ -62,7 +62,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | PM2 | Implement the preparation mechanism | PM1, C2 | 5 h | [x] done 2026-12-07 (defaults D5/D6) |
 | PM3 | Admission-guard test | PM2 | 2 h | [x] done 2026-12-07 |
 | PM4 | *(stretch)* DBP and job-class schedulers | C2, B2 | 4 h | [ ] |
-| E1 | Experiment harness | PM2, C5 | 3 h | [ ] |
+| E1 | Experiment harness | PM2, C5 | 3 h | [x] done 2026-12-07 |
 | E2 | Experiment H1 (are the bounds far apart?) | E1 | 2 h | [ ] |
 | E3 | Experiment: mechanism vs baselines | E1, PM3 | 4 h | [ ] |
 | E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [ ] |
@@ -439,4 +439,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | PM1 | Drafted with defaults D5, D6; awaiting Fakhiha/Yumna confirmation. Corrected D5: blocked is urgency < 0 |
 | 2026-12-07 | PM2 | Done on defaults. 200 scenarios: 84 commits (43 opt-guaranteed, 41 robust), 0 below d_opt, 27 below d_rob, 0 guard leaks; 116 never committed (reasons not yet split) |
 | 2026-12-07 | PM3 | Done. Guard on: other task keeps contract, commit delayed; guard off: it breaks in 5 windows. Test exposed a PM2 bug (no boost when optimistic held but look-ahead failed), fixed; PM2 now 116 commits of 200 (41 opt-guaranteed, 75 robust), 28 below d_rob, 0 below d_opt |
+| 2026-12-07 | E1 | Done. Smoke run byte-identical; yield low (5 of 40 seeds), use thousands of seeds in E2/E3 |
 | | | |
