@@ -1,0 +1,10 @@
+Random sets (U<=1, offsets, 2-4 tasks): 600; undecided: 0
+Forever check equals brute force (80 hyperperiods): 600/600
+Forever check equals Person 1 procedure on her simulator: 600/600
+Task contracts tested: satisfied 1038, violated 264; disagreements: 0
+
+E3-style scenarios (first 3000 seeds): tested 135
+forever check for the target's new contract: satisfied in 83; steady_ok flag (finite future of the real run): 81; equal verdict in 129/135
+forever check equals a 60-hyperperiod brute force from the switch instant: 135/135
+differences (seed, steady_ok, forever, length of the real future in jobs): [(97, False, True, 1), (679, True, False, 8), (1059, False, True, 1), (1154, False, True, 1), (1603, False, True, 2), (2863, True, False, 10)]
+In every difference the real run's future is short (it ends at the simulation horizon), so steady_ok is only a finite-horizon proxy; the forever check looks at the infinite run.

@@ -149,3 +149,10 @@ Plan: `../plan.md`. Decisions: `decisions.md`. Run everything: see `README.md`.
 - The AI note was left out because Umar asked. The submission guidelines (section 09) say to "explain individual contributions and any AI assistance", and Part C.5 of `Research.pdf` already holds a short AI statement; the group should decide whether Section 9 must repeat it.
 - Corrected while writing: my earlier "about 0.7 jobs sooner than formula_rob" compared means over different sets of committed scenarios. The paired figure over 576 scenarios is 0.90 vs 1.88 (about 1 job).
 - No confidence intervals or significance tests were computed; Section 6 says so.
+
+## F3. Theorem 5 "forever" check (Fakhiha's request, 2026-12-07)
+- Written: `a20/forever.py` (`forever_check(tasks, contracts)`, `brute_forever`), independent of Person 1's script. Start from an empty processor with the given (residual) offsets, find the hyperperiod n0 and period p after which the pending-work state repeats, then test every window that starts in the first k0 + r jobs of each task. Exact for U <= 1, exact WCET, fixed priority, job-continue. Returns "not decided" for U > 1.
+- Tests: `tests/test_F3_forever.py` (4 tests, `results/F3_test_output.txt`). Comparison: `python3 -m a20.thm5_compare` writes `results/thm5_compare.txt`.
+- Result: on 600 random sets (offsets, 2-4 tasks, U <= 1) the check agreed with an 80-hyperperiod brute force and with Person 1's procedure run on her simulator in 600/600 sets (1,038 task contracts satisfied, 264 violated, 0 disagreements). Outcomes repeated with the predicted period in every case.
+- On 135 E3-style scenarios the verdict for the target's new contract equals a 60-hyperperiod brute force in 135/135. It differs from the old `steady_ok` flag in 6: the flag looks only at the finite future of the real run, which is very short in those scenarios (1 to 10 jobs). So `steady_ok` is a finite-horizon proxy; the new check is the exact version. The H1/E3 numbers that use `steady_ok` were not recomputed.
+- Not done: applying it inside the mechanism as a commit test, and certifying the other tasks' contracts after a commit.
