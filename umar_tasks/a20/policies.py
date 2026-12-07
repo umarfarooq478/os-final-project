@@ -18,6 +18,7 @@ from .contract import stricter_than
 from .history import History, safe_optimistic, safe_robust
 from .scenarios import Scenario
 
+ORACLE_MARGIN = 3  # outcomes (in units of k') that must remain after an oracle commit
 PAD = 4  # future padded with M up to PAD * k' outcomes for override scenarios
 
 
@@ -104,7 +105,9 @@ def oracle(sc: Scenario) -> Result:
     satisfies the new contract (exact earliest safe switch; job indices only, idle wait is reported)."""
     a2, k2 = sc.new.a, sc.new.k
     seq = sequence(sc)
-    for c in range(sc.switch_job, len(seq) - k2 + 1):
+    # Windows ending >= c are checked up to the end of the stream. A commit too close to the end
+    # would pass only because few windows are left, so we require ORACLE_MARGIN * k' outcomes after c.
+    for c in range(sc.switch_job, len(seq) - ORACLE_MARGIN * k2 + 1):
         if not _windows_bad(seq, c, a2, k2):
             return _finish(sc, "oracle", c)
     # no safe commit point inside the available stream: say why

@@ -35,7 +35,7 @@ class Scenario:
     idle_instants: Optional[frozenset] = None  # theory idle instants of the run (simulated only)
 
 
-REASONS = ("old_violated", "too_short", "trivially_safe")
+REASONS = ("old_violated", "too_short", "trivially_safe", "no_idle_switch")
 
 
 def build_scenario(tasks: Sequence[Task], task_index: int, old: Contract, new: Contract, seed: int,
@@ -61,7 +61,15 @@ def build_scenario(tasks: Sequence[Task], task_index: int, old: Contract, new: C
     outs = run.outcomes(task_index)
     if len(outs) < 2:
         return None, "too_short"
-    s = rnd.randint(1, len(outs) - 1)
+    # Assumptions A3 and A5: the transient (overload) has ended and the switch request is made at an
+    # idle instant, so every earlier job has finished and the history is fully known.
+    rel_all = [j.release for j in sorted((j for j in run.jobs if j.task == task_index and j.finish is not None),
+                                         key=lambda j: j.index)]
+    idle = set(run.idle_instants())
+    cand = [i for i in range(1, len(outs)) if rel_all[i] >= ov[2] and rel_all[i] in idle]
+    if not cand:
+        return None, "no_idle_switch"
+    s = rnd.choice(cand)
     h = outs[:s]
     fut = future_override if future_override is not None else outs[s:]
     rel = [j.release for j in sorted((j for j in run.jobs if j.task == task_index and j.finish is not None),

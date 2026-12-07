@@ -1,15 +1,10 @@
-
-[PM2 example] history XMMXX (ends in MXX), mode robust, delay 3, d_opt 2, d_rob 3, boosted [5, 6, 7], log [('boost', 5, 30, -1), ('boost', 6, 36, -1), ('boost', 7, 42, 0), ('commit', 8, 48, 'robust')]
-.
-[PM2 random] scenarios 200: {'ops': 80521, 'replays': 3971, 'boosts': 1259, 'refused': 582, 'others_hurt': 272, 'no_commit': 84, 'committed': 116, 'delay_lt_drob': 28, 'crossing_viol': 30}; modes {'robust': 75, 'optimistic-guaranteed': 41}
-[PM2 random] share committed with delay < d_rob: 28/116; mean ops per scheduling call 80521 total, replays 3971
-[PM2 findings] none
-[PM2 guard] scenarios where another task broke its contract more often than without the mechanism: 0
-.[PM3 guard OFF] boosted [3, 4, 5] committed=True mode=robust delay=3 others' violations 5 (without mechanism 0), others hurt [(0, 6), (0, 7)]
-.
+test_guard_off_breaks_other_task (tests.test_PM3_guard.PM3.test_guard_off_breaks_other_task) ... [PM3 guard OFF] boosted [3, 4, 5] committed=True mode=robust delay=3 others' violations 5 (without mechanism 0), others hurt [(0, 6), (0, 7)]
+ok
+test_guard_on_protects_other_task (tests.test_PM3_guard.PM3.test_guard_on_protects_other_task) ... 
 [PM3 guard ON ] boosted [3, 5, 7, 9].. refused [4, 6, 8, 10].. committed=False others' violations 0 (without mechanism 0), others hurt 0
-.
+ok
+
 ----------------------------------------------------------------------
-Ran 4 tests in 4.238s
+Ran 2 tests in 0.008s
 
 OK

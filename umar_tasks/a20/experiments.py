@@ -57,6 +57,13 @@ def exec_model(cfg, tasks, seed):
     return RandomBelowWCET(tasks, seed=seed, low_frac=cfg.get("low_frac", 0.5))
 
 
+def _horizon(cfg, tasks):
+    if "horizon_min" not in cfg:
+        return None
+    from .tasks import hyperperiod
+    return max(cfg["horizon_min"], 6 * hyperperiod(tasks))
+
+
 def run_experiment(cfg: dict, out_dir: str = "results") -> str:
     rows = []
     pairs = cfg["contract_pairs"]
@@ -65,7 +72,7 @@ def run_experiment(cfg: dict, out_dir: str = "results") -> str:
         old, new = Contract(a, k), Contract(a2, k2)
         base = {"scenario_id": f"{cfg['name']}-{seed}", "seed": seed, "old": str(old), "new": str(new)}
         tasks = make_tasks(cfg, seed)
-        sc, why = build_scenario(tasks, cfg["target_index"], old, new, seed)
+        sc, why = build_scenario(tasks, cfg["target_index"], old, new, seed, horizon=_horizon(cfg, tasks))
         if sc is None:
             rows.append({**base, "policy": "-", "skipped_reason": why})
             continue
