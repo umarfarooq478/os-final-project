@@ -59,7 +59,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | C5 | Baseline switch policies + oracle | B1, B2, C4, (A1: D2, D4) | 4 h | [x] done 2026-12-07 |
 | C6 | **Milestone M1:** reproduce the running example | C5 | 2 h | [x] done 2026-12-07 |
 | PM1 | Preparation-mechanism design note | C6, B3, (A1: D5, D6) | 3 h | [ ] |
-| PM2 | Implement the preparation mechanism | PM1, C2 | 5 h | [ ] |
+| PM2 | Implement the preparation mechanism | PM1, C2 | 5 h | [x] done 2026-12-07 (defaults D5/D6) |
 | PM3 | Admission-guard test | PM2 | 2 h | [ ] |
 | PM4 | *(stretch)* DBP and job-class schedulers | C2, B2 | 4 h | [ ] |
 | E1 | Experiment harness | PM2, C5 | 3 h | [ ] |
@@ -437,4 +437,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | C5 | Done. Policies online; only 65 of 184 random scenarios admit any safe commit (steady state violates new contract in 70). Filter in E1 |
 | 2026-12-07 | C6 | M1 done: umar_tasks/results/m1_running_example.txt, exact numbers match. To send to Yumna and Fakhiha |
 | 2026-12-07 | PM1 | Drafted with defaults D5, D6; awaiting Fakhiha/Yumna confirmation. Corrected D5: blocked is urgency < 0 |
+| 2026-12-07 | PM2 | Done on defaults. 200 scenarios: 84 commits (43 opt-guaranteed, 41 robust), 0 below d_opt, 27 below d_rob, 0 guard leaks; 116 never committed (reasons not yet split) |
 | | | |
