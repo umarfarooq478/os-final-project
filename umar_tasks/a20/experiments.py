@@ -23,7 +23,8 @@ from .scenarios import build_scenario
 from .tasks import generate_person1_style, generate_taskset
 
 COLUMNS = ["scenario_id", "seed", "old", "new", "policy", "delay_d", "wait_for_idle", "hidden_violations",
-           "skipped_reason", "mode", "opt_assumption_held", "history", "d_opt", "d_rob", "steady_ok"]
+           "skipped_reason", "mode", "opt_assumption_held", "history", "d_opt", "d_rob", "steady_ok",
+           "crossing_violations", "others_hurt", "boosts", "refused", "ops", "replays"]
 
 
 def others_contracts(tasks, target, exec_time, horizon=400, k=6):
@@ -88,14 +89,17 @@ def run_experiment(cfg: dict, out_dir: str = "results") -> str:
             r = pol(sc)
             rows.append({**base, **info, "policy": r.policy, "delay_d": r.delay, "wait_for_idle": r.wait_for_idle,
                          "hidden_violations": r.violations, "skipped_reason": r.skipped,
-                         "opt_assumption_held": r.opt_assumption_held})
+                         "opt_assumption_held": r.opt_assumption_held, "crossing_violations": r.crossing_violations,
+                         "others_hurt": 0, "boosts": 0, "refused": 0})
         if cfg.get("include_mechanism", True):
             et = inject_overload(exec_model(cfg, tasks, seed), *sc.overload)
             oth = others_contracts(tasks, cfg["target_index"], et)
             m = run_mechanism(tasks, cfg["target_index"], old, new, sc.switch_job, et, oth)
             rows.append({**base, **info, "policy": "mechanism", "delay_d": m.delay, "mode": m.mode,
                          "hidden_violations": m.all_violations_after_commit, "opt_assumption_held": m.first_k1_met,
-                         "skipped_reason": None if m.committed else "no_commit"})
+                         "skipped_reason": None if m.committed else "no_commit",
+                         "crossing_violations": m.crossing_violations, "others_hurt": len(m.others_hurt),
+                         "boosts": len(m.boosted), "refused": len(m.refused), "ops": m.ops, "replays": m.replays})
     rows.sort(key=lambda r: (r["seed"], r["policy"]))
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, cfg["name"] + ".csv")
