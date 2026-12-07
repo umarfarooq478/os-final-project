@@ -31,6 +31,8 @@ class Scenario:
     switch_job: int               # index of the first job judged by the new contract
     overload: Optional[tuple] = None   # (task, t_lo, t_hi, extra)
     source: str = "simulated"     # or "override"
+    release_times: Optional[list] = None   # release time of each target job (simulated only)
+    idle_instants: Optional[frozenset] = None  # theory idle instants of the run (simulated only)
 
 
 REASONS = ("old_violated", "too_short", "trivially_safe")
@@ -62,7 +64,10 @@ def build_scenario(tasks: Sequence[Task], task_index: int, old: Contract, new: C
     s = rnd.randint(1, len(outs) - 1)
     h = outs[:s]
     fut = future_override if future_override is not None else outs[s:]
-    sc = Scenario(tasks, task_index, old, new, seed, h, fut, s, ov, "simulated")
+    rel = [j.release for j in sorted((j for j in run.jobs if j.task == task_index and j.finish is not None),
+                                     key=lambda j: j.index)]
+    sc = Scenario(tasks, task_index, old, new, seed, h, fut, s, ov, "simulated",
+                  rel, frozenset(run.idle_instants()))
     return _check(sc, h)
 
 

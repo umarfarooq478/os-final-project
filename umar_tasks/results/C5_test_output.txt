@@ -1,0 +1,13 @@
+test_hidden_violation_when_future_misses (tests.test_C5_policies.C5.test_hidden_violation_when_future_misses) ... ok
+test_random_200 (tests.test_C5_policies.C5.test_random_200) ... 
+[C5 random] scenarios 184 (+16 skipped, not tightening) stats {'opt_viol': 21, 'opt_assump_false': 25, 'rob_cross_viol': 0, 'rob_other': 0, 'oracle_lt_dopt': 0, 'oracle_future_violates_new': 70, 'with_oracle': 65, 'oracle_future_too_short': 49}
+ok
+test_running_example (tests.test_C5_policies.C5.test_running_example) ... 
+[C5 running example] delays: {'reset_history': 0, 'wait_k': 4, 'formula_opt': 2, 'formula_rob': 3, 'oracle': 2} reset hidden violations: 2
+ok
+test_static_equals_online_on_all_M_future (tests.test_C5_policies.C5.test_static_equals_online_on_all_M_future) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.849s
+
+OK
