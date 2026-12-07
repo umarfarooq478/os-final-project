@@ -30,7 +30,7 @@ class PM2(unittest.TestCase):
               f"d_opt {r.d_opt}, d_rob {r.d_rob}, boosted {r.boosted}, log {r.log}")
         self.assertTrue(r.committed)
         self.assertTrue(r.d_opt <= r.delay <= r.d_rob)
-        self.assertEqual(r.boosted, [5, 6])
+        self.assertEqual(r.boosted, [5, 6, 7])  # job 7: optimistic holds, look-ahead fails -> still boosted
 
     def test_random_200(self):
         pairs = [(Contract(2, 6), Contract(1, 4)), (Contract(2, 4), Contract(1, 4)), (Contract(3, 8), Contract(1, 5)),

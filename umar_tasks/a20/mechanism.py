@@ -8,7 +8,8 @@ handles one switch request (old -> new contract) issued at job index `request_jo
     * commit mode "robust"              if the robust condition holds on the true history;
     * commit mode "optimistic-guaranteed" if the optimistic condition holds AND a look-ahead replay
       (exact WCET / known execution times, no further boosts) shows the next k'-1 target jobs meet;
-    * otherwise keep PREPARING: boost job c (priority above all normal jobs) if the admission
+    * if the robust condition holds but the instant is not idle: wait (no boost needed);
+    * otherwise keep PREPARING (this includes "optimistic holds but not idle / look-ahead fails"): boost job c (priority above all normal jobs) if the admission
       guard passes (the look-ahead replay with the boost makes no other task break its contract
       more often than the replay without it).
 After commit no more boosts.
@@ -132,8 +133,8 @@ class Mechanism:
                 self._commit(c, t, "robust")
             elif self.use_optimistic and opt and idle and self._guarantee_test(c, t):
                 self._commit(c, t, "optimistic-guaranteed")
-            elif rob or opt:
-                self.log.append(("wait", c, t, "condition holds but " + ("not idle" if not idle else "look-ahead says first k'-1 jobs would not all meet")))
+            elif rob:
+                self.log.append(("wait", c, t, "robust condition holds, waiting for an idle instant"))
             else:
                 urg = (a2 - History(hist).misses_last(k2 - 1)) if complete and len(hist) >= k2 - 1 else None
                 if self._admission_ok(c, t):

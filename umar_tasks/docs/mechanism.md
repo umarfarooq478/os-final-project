@@ -42,7 +42,7 @@ Priority order: PREPARING class above NORMAL, ties inside PREPARING by smaller u
 |---|---|---|---|---|---|---|
 | s   | MXX   | 2 | −1 | no | no  | boost (blocked, most urgent); outcome M |
 | s+1 | MXXM  | 2 | −1 | no | no  | boost; outcome M |
-| s+2 | MXXMM | 1 | 0  | no (needs MMM) | yes | if `guarantee_test` passes: **commit, d = 2, mode optimistic-guaranteed** |
+| s+2 | MXXMM | 1 | 0  | no (needs MMM) | yes | if `guarantee_test` passes: **commit, d = 2, mode optimistic-guaranteed**; if it fails, the job is boosted (it is still preparing) |
 | s+3 | MXXMMM | 0 | 1 | yes | yes | (reached only if the test failed at s+2): **commit, d = 3, mode robust** |
 
 If `admission_ok` fails at s or s+1 the job is not boosted and may miss; the history then needs more met jobs and the commit comes later. The commit is never earlier than `d_opt` = 2 and, when the boosts succeed and the guard passes, not later than `d_rob` = 3.
