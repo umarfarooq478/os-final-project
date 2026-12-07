@@ -1,0 +1,5 @@
+# Section 9 input: contribution line (Person 2)
+
+**Umar Farooq (Person 2, 26I-7832):** history representation and its comparison (bitmask, ring buffer, DBP distance, job-class index, jobs since last miss; correction to Guide 2); the contract and safety library with exhaustive verification; the fixed-priority job-continue simulator, cross-checked against Person 1's independent simulator; scenario generation, the baseline policies and the exact-earliest-switch oracle; the preparation mechanism with its admission guard; the experiments on the robust and optimistic bounds, the mechanism against the baselines, and execution times below WCET; the sustainability argument for plain fixed priority (not yet reviewed by Person 1); the figures and tables. All of it is under `umar_tasks/` (`Simulation/` in the submission zip), with the work log in `umar_tasks/GUIDE.md`.
+
+*(No AI-assistance paragraph is included in this file by request. The submission guidelines (section 09) say to "explain individual contributions and any AI assistance", and Part C.5 of `Research.pdf` currently contains a short AI statement.)*

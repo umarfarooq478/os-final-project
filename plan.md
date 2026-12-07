@@ -68,7 +68,7 @@ Minimum useful by the **Dec 9 presentation**: A1, A2, A3, B1, B2, B3 (and C6 if 
 | E4 | Experiment: execution times below WCET (E4a) + overrun stress test (E4b, optional) | E1 | 3 h | [x] E4a done 2026-12-07, E4b not done |
 | E5 | Plots and result tables | E2, E3, E4 | 2 h | [x] done 2026-12-07 |
 | F1 | Hand your results to Fakhiha (what you re-confirmed vs what is new) | C6, E2, A3 | 1 h | [x] written 2026-12-07; her reply pending |
-| F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1, A4 | 3 h | [ ] |
+| F2 | Write-up input for Yumna (Sections 6–8 data, Section 9 note) | E5, F1, A4 | 3 h | [x] written 2026-12-07 (no AI note, by request) |
 
 ---
 
@@ -445,4 +445,5 @@ Ask these in **A1**. Until a decision is written here, use the **Default** and m
 | 2026-12-07 | A4, E4a | A4: own proof (sustainability note), paper NOT read (proxy refused), Fakhiha review pending. E4a: plain FP 0 worse / 0 later in 1,658 scenarios; mechanism: 108 scenarios (414 jobs) with a job missed at reduced times but met at exact times, so E3 results do not automatically carry over. E4b (overruns) not done |
 | 2026-12-07 | E5 | Done: umar_tasks/results/tables.md, results/plots/fig1-6, CAPTIONS.md; regenerated identically |
 | 2026-12-07 | F1 | docs/handoff_to_person1.md written; reply from Fakhiha pending |
+| 2026-12-07 | F2 | person2_section6.md, person2_results_for_sections_7_8.md, person2_section9_note.md written; AI note left out by request though guidelines section 09 ask for it; Part C.5 of Research.pdf has one |
 | | | |
