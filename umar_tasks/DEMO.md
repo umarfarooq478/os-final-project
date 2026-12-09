@@ -31,5 +31,5 @@ Useful options:
 1. Part 1: why switching at once is unsafe (room < 0 in the crossing windows).
 2. Part 3 table: reset breaks windows; wait_k is safe but slow; robust is guaranteed; the mechanism boosts the target's next job and commits sooner.
 3. Part 3 schedule: the target job runs earlier in the mechanism run (compare the two blocks).
-4. Part 4: paired mean delay, mechanism about 0.85 against about 2.0 for the robust formula on this sample (full run: 0.90 against 1.88).
+4. Part 4: paired mean delay, mechanism about 0.7 against about 1.8 for the robust formula on this sample (full run: 0.90 against 1.88).
 5. Results folder: `h1_summary.md`, `mech_summary.md`, `exec_var_summary.md`, `plots/`.
